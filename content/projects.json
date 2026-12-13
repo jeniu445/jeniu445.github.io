@@ -44,13 +44,17 @@
         },
         {
           "type": "spacer",
-          "size": "small"
+          "size": "medium"
         },
         {
           "type": "text",
           "width": "full",
-          "align": "center",
+          "align": "left",
           "text": "The lamp’s familiar domestic form reflects how power plants become normalized within communities, while its polished wooden exterior contrasts with its exposed, fragile interior. The Ikebana represents the surrounding environment, with its wilting flowers embodying the lasting effects of human negligence. By bringing nature and human construction into one object, the piece explores how technologies designed to support life can also cause irreversible harm that persists long after the initial crisis."
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
         },
         {
           "type": "text_image",
