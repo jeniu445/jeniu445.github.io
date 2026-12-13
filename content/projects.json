@@ -77,13 +77,7 @@
           "type": "three_images",
           "image1": "/images/projects/screenshot-2026-12-13-at-5.22.11 pm.png",
           "image2": "/images/projects/screenshot-2026-12-13-at-5.22.18 pm.png",
-          "image3": "/images/projects/screenshot-2026-12-13-at-5.22.32 pm.png"
-        },
-        {
-          "type": "two_images",
-          "ratio": "1-1",
-          "image1": "/images/projects/screenshot-2026-12-13-at-5.22.37 pm.png",
-          "image2": "/images/projects/screenshot-2026-12-13-at-5.22.44 pm.png"
+          "image3": "/images/projects/screenshot-2026-12-13-at-5.22.44 pm.png"
         }
       ]
     },
