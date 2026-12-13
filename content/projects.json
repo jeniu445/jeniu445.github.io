@@ -1,6 +1,11 @@
 {
   "projects": [
     {
+      "title": "The Unconventional",
+      "slug": "Trailer made for the 65th Ann Arbor Film Festival.",
+      "banner": "/images/projects/screenshot-2026-12-13-at-5.33.36 pm.png"
+    },
+    {
       "title": "Force of Light ",
       "slug": "force-of-light",
       "banner": "/images/projects/screenshot-2026-08-17-at-3.36.20 pm.png",
@@ -112,11 +117,6 @@
       "url": "/paper-forms.html",
       "description": "",
       "blocks": []
-    },
-    {
-      "title": "The Unconventional ",
-      "slug": "Trailer made for the 65th Ann Arbor Film Festival.",
-      "banner": "/images/projects/screenshot-2026-12-13-at-5.31.27 pm.png"
     }
   ]
 }
