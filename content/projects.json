@@ -50,7 +50,7 @@
           "type": "text",
           "width": "full",
           "align": "left",
-          "text": "The lamp’s familiar domestic form reflects how power plants become normalized within communities, while its polished wooden exterior contrasts with its exposed, fragile interior. The Ikebana represents the surrounding environment, with its wilting flowers embodying the lasting effects of human negligence. By bringing nature and human construction into one object, the piece explores how technologies designed to support life can also cause irreversible harm that persists long after the initial crisis."
+          "text": "The lamp’s familiar domestic form reflects how power plants become normalized within communities, while its polished exterior conceals a fragile infrastructure. The artificial light represents the explosion, contrasting with the Ikebana, which represents the surrounding environment. Unlike sunlight, the artificial light illuminates but does not sustain life, as the flowers gradually wilt and die. By bringing nature and technology into one object, the piece explores the contradiction of human inventions designed to support life but capable of causing immense harm."
         },
         {
           "type": "spacer",
@@ -60,8 +60,30 @@
           "type": "text_image",
           "image_position": "right",
           "ratio": "1-2",
-          "text": "Coming into the project, I had a general concept of the silhouette I wanted my structure to have: around 3.5 ft tall, with a narrow frame. Two of the main issues when planning how to build the structure were how to preserve the arch while still using wood and how to fixture the light. ",
+          "text": "Coming into the project, I had a general idea for the silhouette: a narrow structure about 3.5 feet tall. Two main challenges were preserving the arch while working with wood and securing the light. I designed a ring made of two halves that fit around the lamp, with its ends secured inside the wooden stand. This let me hold the light in place while maintaining the structure's minimalist aesthetic.",
           "image": "/images/projects/img_2009.jpg"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Process"
+        },
+        {
+          "type": "image",
+          "width": "medium",
+          "image": "/images/projects/screenshot-2026-12-13-at-5.19.51 pm.png"
+        },
+        {
+          "type": "three_images",
+          "image1": "/images/projects/screenshot-2026-12-13-at-5.22.11 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-13-at-5.22.18 pm.png",
+          "image3": "/images/projects/screenshot-2026-12-13-at-5.22.32 pm.png"
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-13-at-5.22.37 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-13-at-5.22.44 pm.png"
         }
       ]
     },
