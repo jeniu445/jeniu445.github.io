@@ -4,7 +4,7 @@
       "title": "Force of Light ",
       "slug": "force-of-light",
       "banner": "/images/projects/screenshot-2026-08-17-at-3.36.20 pm.png",
-      "description": "In this project, I am building a wooden lampshade with a floral component to depict Chernobyl’s aftermath on its people and environment through the materiality. \n\nBy combining wood and plant I can engineer a structure the represents the man-made systems built to sustain daily life, and how human negligence and righteousness can consequently cause irreversible damage. \n\nThe living flower arrangement introduces fragility, growth, and decay. Through physically layering different materials with organic matter in one object, the piece comments on how man-made infrastructures can negatively affect the ecosystem around it.",
+      "description": "In this project, I am building a wooden lampshade with a floral component to depict Chornobyl’s aftermath on its people and environment through materiality. \n\nBy combining wood and plant, I can engineer a structure that represents the man-made systems built to sustain daily life, and how human negligence and righteousness can consequently cause irreversible damage. \n\nThe living flower arrangement introduces fragility, growth, and decay. Through physically layering different materials with organic matter in one object, the piece comments on how man-made infrastructures can negatively affect the ecosystem around it.",
       "blocks": [
         {
           "type": "image",
@@ -45,6 +45,12 @@
         {
           "type": "spacer",
           "size": "small"
+        },
+        {
+          "type": "text",
+          "width": "full",
+          "align": "center",
+          "text": "The lamp’s familiar domestic form reflects how power plants become normalized within communities, while its polished wooden exterior contrasts with its exposed, fragile interior. The Ikebana represents the surrounding environment, with its wilting flowers embodying the lasting effects of human negligence. By bringing nature and human construction into one object, the piece explores how technologies designed to support life can also cause irreversible harm that persists long after the initial crisis."
         },
         {
           "type": "text_image",
