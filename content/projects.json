@@ -30,7 +30,7 @@
     {
       "title": "TouchDesigner Exploration",
       "slug": "TouchDesigner-Exploration",
-      "banner": "/images/projects/screenshot-2026-12-14-at-10.37.43 pm.png",
+      "banner": "/images/projects/screenshot-2026-12-14-at-10.33.05 pm.png",
       "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself.",
       "blocks": [
         {
@@ -129,7 +129,7 @@
           "type": "two_images",
           "ratio": "1-1",
           "image1": "/images/projects/screenrecording2026-12-14at10.28.05pm-ezgif.com-video-to-gif-converter.gif",
-          "image2": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
+          "image2": "/images/projects/installation-ezgif.com-video-to-gif-converter.gif"
         }
       ]
     },
