@@ -20,6 +20,94 @@
       ]
     },
     {
+      "title": "Follow the Red",
+      "slug": "follow-the-red",
+      "banner": "/images/follow-the-red.jpg",
+      "url": "/follow-the-red.html",
+      "description": "",
+      "blocks": []
+    },
+    {
+      "title": "TouchDesigner Exploration",
+      "slug": "TouchDesigner-Exploration",
+      "banner": "/images/projects/img_6799.jpg",
+      "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself.",
+      "blocks": [
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Audio Reactive Visuals"
+        },
+        {
+          "type": "video",
+          "width": "medium",
+          "video": "/images/projects/Jennifer_Adler.mp4"
+        },
+        {
+          "type": "text",
+          "width": "full",
+          "align": "right",
+          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.23.58 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-14-at-9.27.05 pm.png"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Real-Time Semantic Evolution"
+        },
+        {
+          "type": "text",
+          "width": "medium",
+          "align": "left",
+          "text": "Using the Wikipedia API, I created a real-time visualization that responds to changes in word definitions. I was interested in exploring the evolving nature of language and how our collective understanding of a word shifts as society progresses. By translating these changes into a dynamic visual composition, I wanted to capture how language is not fixed, but continuously shaped by our changing cultural values, perspectives, and experiences."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.53.16 pm.png",
+          "image2": "/images/projects/jennifer_word-ezgif.com-video-to-gif-converter.gif"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Spatial Space"
+        },
+        {
+          "type": "text_image",
+          "image_position": "right",
+          "ratio": "2-1",
+          "text": "In this project, I explored how I could bring my existing animation beyond the confines of a screen and into a three-dimensional gallery space. I wanted to transform the experience of viewing my artwork into something more immersive and magical, allowing the audience to feel as though they were stepping into the world I had created rather than simply observing it. Through experimenting with space, scale, and movement, I explored how an existing artwork could take on a new life when experienced as an environment.",
+          "image": "/images/projects/gif_project4.gif"
+        },
+        {
+          "type": "gif",
+          "width": "full",
+          "image": "/images/projects/screenrecording2026-12-14at10.01.47pm-ezgif.com-video-to-gif-converter.gif"
+        }
+      ]
+    },
+    {
+      "title": "Changing",
+      "slug": "changing",
+      "banner": "/images/changing.jpg",
+      "url": "/changing.html",
+      "description": "",
+      "blocks": []
+    },
+    {
       "title": "Force of Light ",
       "slug": "force-of-light",
       "banner": "/images/projects/screenshot-2026-08-17-at-3.36.20 pm.png",
@@ -99,89 +187,6 @@
           "image3": "/images/projects/screenshot-2026-12-13-at-5.22.44 pm.png"
         }
       ]
-    },
-    {
-      "title": "Follow the Red",
-      "slug": "follow-the-red",
-      "banner": "/images/follow-the-red.jpg",
-      "url": "/follow-the-red.html",
-      "description": "",
-      "blocks": []
-    },
-    {
-      "title": "TouchDesigner Exploration",
-      "slug": "TouchDesigner-Exploration",
-      "banner": "/images/projects/img_6799.jpg",
-      "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself.",
-      "blocks": [
-        {
-          "type": "heading",
-          "size": "medium",
-          "text": "Audio Reactive Visuals"
-        },
-        {
-          "type": "video",
-          "width": "medium",
-          "video": "/images/projects/Jennifer_Adler.mp4"
-        },
-        {
-          "type": "text",
-          "width": "full",
-          "align": "right",
-          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
-        },
-        {
-          "type": "two_images",
-          "ratio": "1-1",
-          "image1": "/images/projects/screenshot-2026-12-14-at-9.23.58 pm.png",
-          "image2": "/images/projects/screenshot-2026-12-14-at-9.27.05 pm.png"
-        },
-        {
-          "type": "spacer",
-          "size": "medium"
-        },
-        {
-          "type": "heading",
-          "size": "medium",
-          "text": "Real-Time Semantic Evolution"
-        },
-        {
-          "type": "text",
-          "width": "medium",
-          "align": "left",
-          "text": "Using the Wikipedia API, I created a real-time visualization that responds to changes in word definitions. I was interested in exploring the evolving nature of language and how our collective understanding of a word shifts as society progresses. By translating these changes into a dynamic visual composition, I wanted to capture how language is not fixed, but continuously shaped by our changing cultural values, perspectives, and experiences."
-        },
-        {
-          "type": "two_images",
-          "ratio": "1-1",
-          "image1": "/images/projects/screenshot-2026-12-14-at-9.53.16 pm.png",
-          "image2": "/images/projects/jennifer_word-ezgif.com-video-to-gif-converter.gif"
-        },
-        {
-          "type": "spacer",
-          "size": "medium"
-        },
-        {
-          "type": "heading",
-          "size": "medium",
-          "text": "Spatial Space"
-        },
-        {
-          "type": "text_image",
-          "image_position": "right",
-          "ratio": "2-1",
-          "text": "In this project, I explored how I could bring my existing animation beyond the confines of a screen and into a three-dimensional gallery space. I wanted to transform the experience of viewing my artwork into something more immersive and magical, allowing the audience to feel as though they were stepping into the world I had created rather than simply observing it. Through experimenting with space, scale, and movement, I explored how an existing artwork could take on a new life when experienced as an environment.",
-          "image": "/images/projects/gif_project4.gif"
-        }
-      ]
-    },
-    {
-      "title": "Changing",
-      "slug": "changing",
-      "banner": "/images/changing.jpg",
-      "url": "/changing.html",
-      "description": "",
-      "blocks": []
     },
     {
       "title": "Bench",
