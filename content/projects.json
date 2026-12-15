@@ -124,6 +124,11 @@
           "width": "medium",
           "align": "left",
           "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
+        },
+        {
+          "type": "video",
+          "width": "full",
+          "video": "/images/projects/datamosh.mp4"
         }
       ]
     },
