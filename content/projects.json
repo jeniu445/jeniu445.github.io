@@ -102,6 +102,28 @@
           "type": "gif",
           "width": "full",
           "image": "/images/projects/screenrecording2026-12-14at10.01.47pm-ezgif.com-video-to-gif-converter.gif"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Interactive Botanical Installaion"
+        },
+        {
+          "type": "text",
+          "width": "medium",
+          "align": "left",
+          "text": "In this project, I explored the relationship between nature, technology, and human touch by creating an interactive digital flower that responds to hand gestures. I was particularly interested in recreating a natural process that typically takes place over an extended period of time, allowing the audience to experience and manipulate its growth within seconds.\n\nBy giving the audience control over the flower's growth, bloom, and movement, I wanted to explore the contradictions between natural growth and artificial control, while also considering how technology could offer new ways of experiencing and connecting with nature."
+        },
+        {
+          "type": "text_image",
+          "image_position": "left",
+          "ratio": "1-1",
+          "text": "To recreate the organic structure of a plant, I used L-systems, which generate complex branching patterns through a set of recursive rules inspired by natural growth. I then integrated MediaPipe hand tracking to translate the audience's physical gestures into changes in the flower's growth, bloom, rotation, and scale. By combining procedural generation with computer vision, I was able to create a responsive digital organism that feels organic despite being entirely computational.",
+          "image": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
         }
       ]
     },
