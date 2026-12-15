@@ -156,6 +156,22 @@
           "ratio": "1-1",
           "image1": "/images/projects/screenshot-2026-12-14-at-9.53.16 pm.png",
           "image2": "/images/projects/jennifer_word-ezgif.com-video-to-gif-converter.gif"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Spatial Space"
+        },
+        {
+          "type": "text_image",
+          "image_position": "right",
+          "ratio": "2-1",
+          "text": "In this project, I explored how I could bring my existing animation beyond the confines of a screen and into a three-dimensional gallery space. I wanted to transform the experience of viewing my artwork into something more immersive and magical, allowing the audience to feel as though they were stepping into the world I had created rather than simply observing it. Through experimenting with space, scale, and movement, I explored how an existing artwork could take on a new life when experienced as an environment.",
+          "image": "/images/projects/gif_project4.gif"
         }
       ]
     },
