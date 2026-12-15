@@ -2,16 +2,10 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8" />
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <title>Portfolio — Jennifer Niu</title>
-
 
   <style>
 
@@ -31,7 +25,6 @@
       font-display:swap;
     }
 
-
     :root{
       --bg:#fff;
       --text:#111;
@@ -42,51 +35,35 @@
       --links-width:190px;
     }
 
-
     *{
       box-sizing:border-box;
     }
-
 
     html{
       scrollbar-gutter:stable;
     }
 
-
     body{
       margin:0;
-
-      font-family:
-        "SpaceMono",
-        "Courier New",
-        Courier,
-        monospace;
-
+      font-family:"SpaceMono","Courier New",Courier,monospace;
       background:var(--bg);
       color:var(--text);
-
       opacity:0;
-
-      transition:
-        opacity var(--t) ease;
+      transition:opacity var(--t) ease;
     }
-
 
     body.page-loaded{
       opacity:1;
     }
 
-
     body.page-exit{
       opacity:0;
     }
-
 
     body.lock-scroll{
       overflow:hidden;
       padding-right:var(--sbw,0px);
     }
-
 
     /* =========================
        TOP NAV
@@ -96,45 +73,31 @@
       position:absolute;
       top:0;
       left:0;
-
       width:100%;
-
       display:flex;
       justify-content:center;
-
       gap:2.2rem;
-
       padding:.9rem 0;
-
       z-index:10;
     }
 
-
     nav a{
       text-decoration:none;
-
       color:var(--text);
-
       font-size:.95rem;
       font-weight:700;
-
       padding:.35rem .75rem;
-
       border-radius:999px;
-
       transition:
         background 150ms ease,
         transform 150ms ease;
-
       user-select:none;
     }
-
 
     nav a:hover{
       background:rgba(0,0,0,.06);
       transform:translateY(-1px);
     }
-
 
     /* =========================
        PAGE
@@ -142,26 +105,18 @@
 
     main{
       min-height:100dvh;
-
-      padding:
-        4.6rem 0 1.2rem;
+      padding:4.6rem 0 1.2rem;
     }
-
 
     .layout{
       width:100%;
-
       padding-left:var(--gutter);
       padding-right:var(--gutter);
-
       display:flex;
-
       justify-content:space-between;
       align-items:flex-start;
-
       gap:16px;
     }
-
 
     /* =========================
        LEFT NAV
@@ -170,48 +125,33 @@
     .side{
       width:var(--links-width);
       flex:0 0 var(--links-width);
-
       display:flex;
       flex-direction:column;
-
       gap:10px;
-
       padding-top:2px;
     }
 
-
     .side a{
       text-decoration:none;
-
       color:#000;
-
       font-size:1.1rem;
       font-weight:700;
-
       letter-spacing:.15em;
       text-transform:uppercase;
-
       line-height:1;
-
-      transition:
-        opacity 160ms ease;
-
+      transition:opacity 160ms ease;
       width:fit-content;
-
       user-select:none;
     }
-
 
     .side a:hover{
       opacity:.55;
     }
 
-
     .side a.current{
       opacity:.35;
       pointer-events:none;
     }
-
 
     /* =========================
        NORMAL GALLERY
@@ -222,85 +162,64 @@
       flex:0 0 var(--gallery-width);
     }
 
-
     /* =========================
        VIEW TOGGLE
        ========================= */
 
     .view-toggle{
       width:78%;
-
-      margin:
-        0 auto 14px;
-
+      margin:0 auto 14px;
       display:flex;
       justify-content:flex-end;
-
       gap:10px;
     }
-
 
     .view-btn{
       appearance:none;
       border:0;
       background:transparent;
-
       padding:3px;
-
       color:#111;
-
       cursor:pointer;
-
       opacity:.25;
-
       transition:
         opacity 150ms ease,
         transform 150ms ease;
     }
-
 
     .view-btn:hover{
       opacity:.6;
       transform:translateY(-1px);
     }
 
-
     .view-btn.active{
       opacity:1;
     }
 
-
     .view-btn svg{
       width:20px;
       height:20px;
-
       fill:none;
       stroke:currentColor;
-
       stroke-width:1.6;
       stroke-linecap:round;
       stroke-linejoin:round;
     }
 
-
     /* =========================
        SINGLE COLUMN
-       UNCHANGED
        ========================= */
 
     .artwork-stack{
       width:78%;
       margin:0 auto;
-
       display:flex;
       flex-direction:column;
-
       gap:var(--gap);
     }
 
-
     /* =========================
-       TILE
+       ARTWORK TILE
        ========================= */
 
     .tile{
@@ -308,46 +227,38 @@
       margin:0;
     }
 
-
     .media{
       display:block;
       width:100%;
-
       transform:scale(1);
-
       transition:
-        transform 260ms
-        cubic-bezier(.2,.8,.2,1);
-
+        transform 260ms cubic-bezier(.2,.8,.2,1);
       transform-origin:center center;
-
       will-change:transform;
-
       cursor:zoom-in;
     }
-
 
     .tile:hover .media{
       transform:scale(.985);
     }
 
-
-    body.collage-mode
-    .tile:hover
-    .media{
+    body.collage-mode .tile:hover .media{
       transform:scale(.96);
     }
 
+    /* Images, GIFs and videos */
 
-    .media img{
+    .media img,
+    .media video{
       display:block;
-
       width:100%;
       height:auto;
-
       cursor:zoom-in;
     }
 
+    .media video{
+      object-fit:contain;
+    }
 
     /* =========================
        COLLAGE MODE
@@ -355,16 +266,13 @@
 
     body.collage-mode .layout{
       display:block;
-
       padding-left:0;
       padding-right:0;
     }
 
-
     body.collage-mode .side{
       display:none;
     }
-
 
     body.collage-mode .gallery{
       width:100%;
@@ -372,61 +280,40 @@
       flex:none;
     }
 
-
     body.collage-mode .view-toggle{
       width:100%;
-
-      margin:
-        0 0 14px;
-
-      padding:
-        0 28px;
-
+      margin:0 0 14px;
+      padding:0 28px;
       justify-content:flex-end;
     }
 
-
     .collage-public-viewport{
       display:none;
-
       position:relative;
-
       width:100%;
-
       overflow:hidden;
     }
 
-
-    body.collage-mode
-    .collage-public-viewport{
+    body.collage-mode .collage-public-viewport{
       display:block;
     }
 
-
     .collage-public-artboard{
       position:absolute;
-
       top:0;
       left:0;
-
       width:1600px;
-
-      transform-origin:
-        top left;
+      transform-origin:top left;
     }
-
 
     .collage-public-artboard .tile{
       position:absolute;
       margin:0;
     }
 
-
-    body.collage-mode
-    #artworkGallery{
+    body.collage-mode #artworkGallery{
       display:none;
     }
-
 
     /* =========================
        LOADING
@@ -434,15 +321,11 @@
 
     .gallery-loading{
       font-size:.8rem;
-
       opacity:.35;
-
       letter-spacing:.1em;
       text-transform:uppercase;
-
       padding:10px;
     }
-
 
     /* =========================
        LIGHTBOX
@@ -451,92 +334,68 @@
     .lightbox{
       position:fixed;
       inset:0;
-
-      background:
-        rgba(0,0,0,.85);
-
+      background:rgba(0,0,0,.85);
       display:flex;
       align-items:center;
       justify-content:center;
-
       opacity:0;
-
       pointer-events:none;
-
-      transition:
-        opacity 220ms ease;
-
+      transition:opacity 220ms ease;
       z-index:9999;
     }
-
 
     .lightbox.open{
       opacity:1;
       pointer-events:auto;
     }
 
-
-    .lightbox img{
+    .lightbox img,
+    .lightbox video{
       max-width:90vw;
       max-height:90vh;
-
       width:auto;
       height:auto;
-
       object-fit:contain;
-
       transform:scale(.96);
-
       opacity:0;
-
       transition:
-        transform 240ms
-        cubic-bezier(.2,.8,.2,1),
+        transform 240ms cubic-bezier(.2,.8,.2,1),
         opacity 240ms ease;
     }
 
-
-    .lightbox.open img{
+    .lightbox.open img,
+    .lightbox.open video{
       transform:scale(1);
       opacity:1;
     }
 
+    .lightbox [hidden]{
+      display:none !important;
+    }
 
     .lightbox-close{
       position:absolute;
-
       top:20px;
       right:26px;
-
-      font-family:
-        "SpaceMono",
-        monospace;
-
+      font-family:"SpaceMono",monospace;
       font-size:32px;
       font-weight:400;
-
       background:none;
       border:none;
-
       color:white;
-
       cursor:pointer;
-
       line-height:1;
-
       opacity:.7;
-
+      z-index:10000;
       transition:
         opacity 140ms ease,
         transform 140ms ease;
     }
 
-
     .lightbox-close:hover{
       opacity:1;
       transform:scale(1.08);
     }
-
 
     /* =========================
        RESPONSIVE
@@ -548,39 +407,22 @@
         flex-direction:column;
         align-items:center;
         justify-content:flex-start;
-
         gap:10px;
       }
 
-
       .side{
-        width:
-          min(
-            100%,
-            var(--gallery-width)
-          );
-
+        width:min(100%,var(--gallery-width));
         flex:0 1 auto;
-
         flex-direction:row;
         flex-wrap:wrap;
-
         gap:12px;
-
         padding-top:0;
       }
 
-
       .gallery{
-        width:
-          min(
-            100%,
-            var(--gallery-width)
-          );
-
+        width:min(100%,var(--gallery-width));
         flex:0 1 auto;
       }
-
 
       body.collage-mode .layout{
         display:block;
@@ -588,13 +430,11 @@
         padding-right:0;
       }
 
-
       body.collage-mode .gallery{
         width:100%;
       }
 
     }
-
 
     @media (max-width:700px){
 
@@ -603,19 +443,15 @@
         padding-right:16px;
       }
 
-
       .artwork-stack{
         width:100%;
       }
 
-
       .view-toggle{
         width:100%;
       }
 
-
-      body.collage-mode
-      .view-toggle{
+      body.collage-mode .view-toggle{
         padding-left:16px;
         padding-right:16px;
       }
@@ -626,9 +462,7 @@
 
 </head>
 
-
 <body>
-
 
   <nav>
 
@@ -646,60 +480,60 @@
 
   </nav>
 
+  <!-- =========================
+       LIGHTBOX
+       ========================= -->
 
-  <div
-    class="lightbox"
-    id="lightbox">
+  <div class="lightbox" id="lightbox">
 
     <button
       class="lightbox-close"
       id="lightboxClose"
       type="button"
-      aria-label="Close image">
+      aria-label="Close artwork">
       ×
     </button>
 
     <img
       id="lightboxImg"
-      src=""
-      alt="">
+      alt=""
+      hidden
+    >
+
+    <video
+      id="lightboxVideo"
+      controls
+      playsinline
+      loop
+      preload="metadata"
+      hidden
+    ></video>
 
   </div>
-
 
   <main>
 
     <div class="layout">
 
-
       <aside class="side">
 
-        <a
-          href="portfolio.html"
-          class="current">
+        <a href="portfolio.html" class="current">
           Artworks
         </a>
 
-        <a
-          href="projects.html"
-          data-nav>
+        <a href="projects.html" data-nav>
           Projects
         </a>
 
-        <a
-          href="photography.html"
-          data-nav>
+        <a href="photography.html" data-nav>
           Photography
         </a>
 
       </aside>
 
-
       <div class="gallery">
 
-
         <div class="view-toggle">
-
 
           <button
             class="view-btn active"
@@ -708,9 +542,7 @@
             aria-label="Single column view"
             title="Single column view">
 
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
 
               <rect
                 x="7"
@@ -724,7 +556,6 @@
 
           </button>
 
-
           <button
             class="view-btn"
             id="collageView"
@@ -732,9 +563,7 @@
             aria-label="Collage view"
             title="Collage view">
 
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
 
               <rect
                 x="2"
@@ -774,6 +603,7 @@
 
         </div>
 
+        <!-- SINGLE COLUMN -->
 
         <section
           class="artwork-stack"
@@ -785,6 +615,7 @@
 
         </section>
 
+        <!-- COLLAGE -->
 
         <div
           class="collage-public-viewport"
@@ -797,14 +628,11 @@
 
         </div>
 
-
       </div>
-
 
     </div>
 
   </main>
-
 
   <script>
 
@@ -812,235 +640,343 @@
        SHARED DESIGN SYSTEM
        ========================= */
 
-    const DESIGN_WIDTH =
-      1600;
+    const DESIGN_WIDTH = 1600;
 
-
-    const MIN_DESIGN_HEIGHT =
-      1100;
-
+    const MIN_DESIGN_HEIGHT = 1100;
 
     /* =========================
        ELEMENTS
        ========================= */
 
     const artworkGallery =
-      document.getElementById(
-        "artworkGallery"
-      );
-
+      document.getElementById("artworkGallery");
 
     const collageViewport =
-      document.getElementById(
-        "collageViewport"
-      );
-
+      document.getElementById("collageViewport");
 
     const collageArtboard =
-      document.getElementById(
-        "collageArtboard"
-      );
-
+      document.getElementById("collageArtboard");
 
     const singleView =
-      document.getElementById(
-        "singleView"
-      );
-
+      document.getElementById("singleView");
 
     const collageView =
-      document.getElementById(
-        "collageView"
-      );
-
+      document.getElementById("collageView");
 
     const lightbox =
-      document.getElementById(
-        "lightbox"
-      );
-
+      document.getElementById("lightbox");
 
     const lightboxImg =
-      document.getElementById(
-        "lightboxImg"
-      );
+      document.getElementById("lightboxImg");
 
+    const lightboxVideo =
+      document.getElementById("lightboxVideo");
 
     const lightboxClose =
-      document.getElementById(
-        "lightboxClose"
+      document.getElementById("lightboxClose");
+
+    let artworks = [];
+
+    let collageLayout = [];
+
+    let currentView = "single";
+
+    let collageDesignHeight = MIN_DESIGN_HEIGHT;
+
+    let collageResizeObserver = null;
+
+    /* =========================
+       VIDEO DETECTION
+       ========================= */
+
+    function isVideo(src){
+
+      return /\.(mp4|webm|m4v|ogv)(?:[?#].*)?$/i.test(
+        src || ""
       );
 
+    }
 
-    let artworks =
-      [];
+    /* =========================
+       VIDEO PLAYBACK
+       ========================= */
 
+    const visibleVideos = new Set();
 
-    let collageLayout =
-      [];
+    function syncVideoPlayback(){
 
+      const lightboxOpen =
+        lightbox.classList.contains("open");
 
-    let currentView =
-      "single";
+      visibleVideos.forEach(video => {
 
+        if(
+          video.isConnected &&
+          !lightboxOpen &&
+          !document.hidden &&
+          video.getClientRects().length
+        ){
 
-    let collageDesignHeight =
-      MIN_DESIGN_HEIGHT;
+          video.play().catch(() => {});
 
+        }
+        else{
+
+          video.pause();
+
+        }
+
+      });
+
+    }
+
+    const videoObserver =
+      "IntersectionObserver" in window
+
+        ? new IntersectionObserver(
+            entries => {
+
+              entries.forEach(entry => {
+
+                const video = entry.target;
+
+                if(entry.isIntersecting){
+
+                  visibleVideos.add(video);
+
+                }
+                else{
+
+                  visibleVideos.delete(video);
+
+                  video.pause();
+
+                }
+
+              });
+
+              syncVideoPlayback();
+
+            },
+            {
+              threshold:0.1
+            }
+          )
+
+        : null;
+
+    function observeVideo(video){
+
+      if(videoObserver){
+
+        videoObserver.observe(video);
+
+      }
+      else{
+
+        visibleVideos.add(video);
+
+        video.play().catch(() => {});
+
+      }
+
+    }
+
+    function clearGallery(container){
+
+      container
+        .querySelectorAll("video")
+        .forEach(video => {
+
+          video.pause();
+
+          visibleVideos.delete(video);
+
+          if(videoObserver){
+
+            videoObserver.unobserve(video);
+
+          }
+
+          video.removeAttribute("src");
+
+          video.load();
+
+        });
+
+      container.innerHTML = "";
+
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      syncVideoPlayback
+    );
 
     /* =========================
        PAGE FADE
        ========================= */
 
-    window.addEventListener(
-      "load",
-      () => {
+    window.addEventListener("load", () => {
 
-        document.body
-          .classList
-          .add(
-            "page-loaded"
-          );
+      document.body.classList.add("page-loaded");
 
-      }
-    );
-
+    });
 
     /* =========================
        NAVIGATION
        ========================= */
 
     document
-      .querySelectorAll(
-        "a[data-nav]"
-      )
+      .querySelectorAll("a[data-nav]")
       .forEach(link => {
 
-        link.addEventListener(
-          "click",
-          event => {
+        link.addEventListener("click", event => {
 
-            event.preventDefault();
+          event.preventDefault();
 
+          document.body.classList.add("page-exit");
 
-            document.body
-              .classList
-              .add(
-                "page-exit"
-              );
+          setTimeout(() => {
 
+            window.location.href = link.href;
 
-            setTimeout(
-              () => {
+          }, 200);
 
-                window.location.href =
-                  link.href;
-
-              },
-              200
-            );
-
-          }
-        );
+        });
 
       });
 
-
     /* =========================
-       CREATE TILE
+       CREATE ARTWORK TILE
+
+       Automatically detects
+       images, GIFs and videos.
        ========================= */
 
-    function createArtworkTile(
-      artwork,
-      index
-    ){
+    function createArtworkTile(artwork,index){
 
       const tile =
-        document.createElement(
-          "div"
-        );
+        document.createElement("div");
 
-
-      tile.className =
-        "tile";
-
+      tile.className = "tile";
 
       const media =
-        document.createElement(
-          "div"
-        );
+        document.createElement("div");
 
+      media.className = "media";
 
-      media.className =
-        "media";
+      const src = artwork.image;
 
-
-      const img =
-        document.createElement(
-          "img"
-        );
-
-
-      img.src =
-        artwork.image;
-
-
-      img.alt =
+      const alt =
         artwork.alt ||
         `Portfolio artwork ${index + 1}`;
 
+      /* =====================
+         VIDEO ARTWORK
+         ===================== */
 
-      img.loading =
-        index < 3
-          ? "eager"
-          : "lazy";
+      if(isVideo(src)){
 
+        const video =
+          document.createElement("video");
 
-      img.decoding =
-        "async";
+        video.muted = true;
 
+        video.defaultMuted = true;
 
-      img.addEventListener(
-        "click",
-        () => {
+        video.loop = true;
+
+        video.playsInline = true;
+
+        video.controls = false;
+
+        video.preload = "metadata";
+
+        video.setAttribute("muted","");
+
+        video.setAttribute("playsinline","");
+
+        video.setAttribute("webkit-playsinline","");
+
+        video.setAttribute("aria-label",alt);
+
+        video.disablePictureInPicture = true;
+
+        video.src = src;
+
+        video.addEventListener("click", () => {
 
           openLightbox(
-            img.currentSrc ||
-            img.src,
+            src,
+            alt,
+            video.currentTime
+          );
+
+        });
+
+        video.addEventListener("error", () => {
+
+          console.error(
+            "Missing video artwork:",
+            src
+          );
+
+        });
+
+        media.appendChild(video);
+
+        observeVideo(video);
+
+      }
+
+      /* =====================
+         IMAGE OR GIF ARTWORK
+         ===================== */
+
+      else{
+
+        const img =
+          document.createElement("img");
+
+        img.src = src;
+
+        img.alt = alt;
+
+        img.loading =
+          index < 3
+            ? "eager"
+            : "lazy";
+
+        img.decoding = "async";
+
+        img.addEventListener("click", () => {
+
+          openLightbox(
+            img.currentSrc || img.src,
             img.alt
           );
 
-        }
-      );
+        });
 
-
-      img.addEventListener(
-        "error",
-        () => {
+        img.addEventListener("error", () => {
 
           console.error(
             "Missing artwork:",
-            artwork.image
+            src
           );
 
-        }
-      );
+        });
 
+        media.appendChild(img);
 
-      media.appendChild(
-        img
-      );
+      }
 
-
-      tile.appendChild(
-        media
-      );
-
+      tile.appendChild(media);
 
       return tile;
 
     }
-
 
     /* =========================
        SINGLE COLUMN
@@ -1048,176 +984,156 @@
 
     function buildSingleColumn(){
 
-      currentView =
-        "single";
+      currentView = "single";
 
-
-      document.body
-        .classList
-        .remove(
-          "collage-mode"
-        );
-
-
-      artworkGallery.innerHTML =
-        "";
-
-
-      artworks.forEach(
-        (
-          artwork,
-          index
-        ) => {
-
-          artworkGallery.appendChild(
-            createArtworkTile(
-              artwork,
-              index
-            )
-          );
-
-        }
+      document.body.classList.remove(
+        "collage-mode"
       );
 
+      if(collageResizeObserver){
 
-      singleView
-        .classList
-        .add(
-          "active"
+        collageResizeObserver.disconnect();
+
+        collageResizeObserver = null;
+
+      }
+
+      clearGallery(collageArtboard);
+
+      clearGallery(artworkGallery);
+
+      artworks.forEach((artwork,index) => {
+
+        if(!artwork || !artwork.image){
+
+          return;
+
+        }
+
+        artworkGallery.appendChild(
+          createArtworkTile(artwork,index)
         );
 
+      });
 
-      collageView
-        .classList
-        .remove(
-          "active"
-        );
+      singleView.classList.add("active");
+
+      collageView.classList.remove("active");
+
+      syncVideoPlayback();
 
     }
 
-
     /* =========================
-       NORMALIZE SAVED COLLAGE DATA
+       NORMALIZE SAVED COLLAGE
+       DATA
        ========================= */
 
-    function normalizeCollageItem(
-      item
-    ){
+    function normalizeCollageItem(item){
 
-      let x =
-        parseFloat(
-          item.x
-        );
+      let x = parseFloat(item.x);
 
+      let y = parseFloat(item.y);
 
-      let y =
-        parseFloat(
-          item.y
-        );
+      let width = parseFloat(item.width);
 
+      if(Number.isNaN(x)){
 
-      let width =
-        parseFloat(
-          item.width
-        );
-
-
-      if(
-        Number.isNaN(x)
-      ){
         x = 0;
+
       }
 
+      if(Number.isNaN(y)){
 
-      if(
-        Number.isNaN(y)
-      ){
         y = 0;
+
       }
 
+      if(Number.isNaN(width)){
 
-      if(
-        Number.isNaN(width)
-      ){
         width = 400;
-      }
 
+      }
 
       /*
         FORMAT A:
         0.25 means 25%
       */
 
-      if(
-        width > 0 &&
-        width <= 1.5
-      ){
+      if(width > 0 && width <= 1.5){
 
-        x =
-          x *
-          DESIGN_WIDTH;
+        x = x * DESIGN_WIDTH;
 
-
-        width =
-          width *
-          DESIGN_WIDTH;
+        width = width * DESIGN_WIDTH;
 
       }
-
 
       /*
         FORMAT B:
         25 means 25%
       */
 
-      else if(
-        width > 1.5 &&
-        width <= 100
-      ){
+      else if(width > 1.5 && width <= 100){
 
-        x =
-          (
-            x /
-            100
-          ) *
-          DESIGN_WIDTH;
+        x = (x / 100) * DESIGN_WIDTH;
 
-
-        width =
-          (
-            width /
-            100
-          ) *
-          DESIGN_WIDTH;
+        width = (width / 100) * DESIGN_WIDTH;
 
       }
 
-
       /*
         FORMAT C:
-        width > 100
-        already design pixels
+        Existing design pixels
       */
-
 
       return{
 
-        image:
-          item.image,
+        image:item.image,
 
-        x:
-          x,
+        x:x,
 
-        y:
-          y,
+        y:y,
 
-        width:
-          width
+        width:width
 
       };
 
     }
 
+    /* =========================
+       UPDATE COLLAGE HEIGHT
+       ========================= */
+
+    function updateCollageHeight(){
+
+      let maximumBottom = MIN_DESIGN_HEIGHT;
+
+      collageArtboard
+        .querySelectorAll(".tile")
+        .forEach(tile => {
+
+          const top =
+            parseFloat(tile.style.top) || 0;
+
+          const bottom =
+            top + tile.offsetHeight;
+
+          maximumBottom =
+            Math.max(
+              maximumBottom,
+              bottom + 100
+            );
+
+        });
+
+      collageDesignHeight = maximumBottom;
+
+      collageArtboard.style.height =
+        collageDesignHeight + "px";
+
+      updatePublicCollageScale();
+
+    }
 
     /* =========================
        BUILD COLLAGE
@@ -1225,184 +1141,122 @@
 
     function buildCollage(){
 
-      collageArtboard.innerHTML =
-        "";
+      if(collageResizeObserver){
 
+        collageResizeObserver.disconnect();
 
-      const artworkByImage =
-        {};
+      }
 
+      clearGallery(collageArtboard);
 
-      artworks.forEach(
-        artwork => {
+      const artworkByImage = {};
 
-          if(
-            artwork &&
-            artwork.image
-          ){
+      artworks.forEach(artwork => {
 
-            artworkByImage[
-              artwork.image
-            ] =
-              artwork;
+        if(artwork && artwork.image){
 
-          }
+          artworkByImage[artwork.image] =
+            artwork;
 
         }
-      );
 
+      });
 
-      let maximumBottom =
-        MIN_DESIGN_HEIGHT;
+      if("ResizeObserver" in window){
 
+        collageResizeObserver =
+          new ResizeObserver(() => {
 
-      collageLayout.forEach(
-        (
-          rawItem,
-          index
-        ) => {
+            updateCollageHeight();
 
+          });
 
-          if(
-            !rawItem ||
-            !rawItem.image
-          ){
+      }
 
-            return;
+      collageLayout.forEach((rawItem,index) => {
 
-          }
+        if(!rawItem || !rawItem.image){
 
+          return;
 
-          const item =
-            normalizeCollageItem(
-              rawItem
+        }
+
+        const item =
+          normalizeCollageItem(rawItem);
+
+        const artwork =
+          artworkByImage[item.image];
+
+        if(!artwork){
+
+          return;
+
+        }
+
+        const tile =
+          createArtworkTile(artwork,index);
+
+        tile.style.position = "absolute";
+
+        tile.style.left = item.x + "px";
+
+        tile.style.top = item.y + "px";
+
+        tile.style.width = item.width + "px";
+
+        collageArtboard.appendChild(tile);
+
+        /* =====================
+           IMAGE OR VIDEO HEIGHT
+           ===================== */
+
+        const mediaElement =
+          tile.querySelector("img,video");
+
+        if(mediaElement){
+
+          if(mediaElement.tagName === "VIDEO"){
+
+            mediaElement.addEventListener(
+              "loadedmetadata",
+              updateCollageHeight
             );
 
-
-          const artwork =
-            artworkByImage[
-              item.image
-            ];
-
-
-          if(
-            !artwork
-          ){
-
-            return;
-
-          }
-
-
-          const tile =
-            createArtworkTile(
-              artwork,
-              index
+            mediaElement.addEventListener(
+              "loadeddata",
+              updateCollageHeight
             );
-
-
-          tile.style.position =
-            "absolute";
-
-
-          tile.style.left =
-            item.x +
-            "px";
-
-
-          tile.style.top =
-            item.y +
-            "px";
-
-
-          tile.style.width =
-            item.width +
-            "px";
-
-
-          collageArtboard.appendChild(
-            tile
-          );
-
-
-          const img =
-            tile.querySelector(
-              "img"
-            );
-
-
-          const updateHeight =
-            () => {
-
-              const bottom =
-                item.y +
-                tile.offsetHeight;
-
-
-              maximumBottom =
-                Math.max(
-                  maximumBottom,
-                  bottom +
-                  100
-                );
-
-
-              collageDesignHeight =
-                maximumBottom;
-
-
-              collageArtboard.style.height =
-                collageDesignHeight +
-                "px";
-
-
-              updatePublicCollageScale();
-
-            };
-
-
-          if(
-            img.complete
-          ){
-
-            updateHeight();
 
           }
           else{
 
-            img.addEventListener(
+            mediaElement.loading = "eager";
+
+            mediaElement.addEventListener(
               "load",
-              updateHeight,
-              {
-                once:true
-              }
-            );
-
-
-            img.addEventListener(
-              "error",
-              updateHeight,
-              {
-                once:true
-              }
+              updateCollageHeight
             );
 
           }
 
+          mediaElement.addEventListener(
+            "error",
+            updateCollageHeight
+          );
+
         }
-      );
 
+        if(collageResizeObserver){
 
-      collageDesignHeight =
-        maximumBottom;
+          collageResizeObserver.observe(tile);
 
+        }
 
-      collageArtboard.style.height =
-        collageDesignHeight +
-        "px";
+      });
+
+      updateCollageHeight();
 
     }
-
 
     /* =========================
        PUBLIC COLLAGE SCALE
@@ -1410,86 +1264,51 @@
 
     function updatePublicCollageScale(){
 
-      if(
-        currentView !==
-        "collage"
-      ){
+      if(currentView !== "collage"){
 
         return;
 
       }
-
 
       const availableWidth =
         collageViewport.clientWidth;
 
-
-      if(
-        !availableWidth
-      ){
+      if(!availableWidth){
 
         return;
 
       }
 
-
       /*
-        IMPORTANT:
-
-        Scale the whole 1600px artboard
+        Scale the entire 1600px artboard
         uniformly.
-
-        Cap scale at 1 so on very wide
-        monitors it doesn't blow up larger
-        than the admin design canvas.
       */
 
       const scale =
         Math.min(
           1,
-          availableWidth /
-          DESIGN_WIDTH
+          availableWidth / DESIGN_WIDTH
         );
 
-
-      /*
-        Center the artboard horizontally.
-      */
-
       const scaledWidth =
-        DESIGN_WIDTH *
-        scale;
-
+        DESIGN_WIDTH * scale;
 
       const horizontalOffset =
         Math.max(
           0,
-          (
-            availableWidth -
-            scaledWidth
-          ) /
-          2
+          (availableWidth - scaledWidth) / 2
         );
 
-
       collageArtboard.style.left =
-        horizontalOffset +
-        "px";
-
+        horizontalOffset + "px";
 
       collageArtboard.style.transform =
         `scale(${scale})`;
 
-
       collageViewport.style.height =
-        (
-          collageDesignHeight *
-          scale
-        ) +
-        "px";
+        (collageDesignHeight * scale) + "px";
 
     }
-
 
     /* =========================
        SHOW COLLAGE
@@ -1497,58 +1316,41 @@
 
     function showCollage(){
 
-      currentView =
-        "collage";
+      currentView = "collage";
 
+      document.body.classList.add(
+        "collage-mode"
+      );
 
-      document.body
-        .classList
-        .add(
-          "collage-mode"
-        );
+      collageView.classList.add("active");
 
+      singleView.classList.remove("active");
 
-      collageView
-        .classList
-        .add(
-          "active"
-        );
-
-
-      singleView
-        .classList
-        .remove(
-          "active"
-        );
-
+      clearGallery(artworkGallery);
 
       buildCollage();
-
 
       requestAnimationFrame(
         updatePublicCollageScale
       );
 
+      syncVideoPlayback();
+
     }
 
-
     /* =========================
-       BUTTONS
+       VIEW BUTTONS
        ========================= */
 
-    singleView
-      .addEventListener(
-        "click",
-        buildSingleColumn
-      );
+    singleView.addEventListener(
+      "click",
+      buildSingleColumn
+    );
 
-
-    collageView
-      .addEventListener(
-        "click",
-        showCollage
-      );
-
+    collageView.addEventListener(
+      "click",
+      showCollage
+    );
 
     /* =========================
        LOAD DATA
@@ -1561,34 +1363,25 @@
         const [
           artworkResponse,
           collageResponse
-        ] =
-          await Promise.all([
+        ] = await Promise.all([
 
+          fetch(
+            "/content/artworks.json?v=" + Date.now(),
+            {
+              cache:"no-store"
+            }
+          ),
 
-            fetch(
-              "/content/artworks.json?v=" +
-              Date.now(),
-              {
-                cache:"no-store"
-              }
-            ),
+          fetch(
+            "/content/collage.json?v=" + Date.now(),
+            {
+              cache:"no-store"
+            }
+          )
 
+        ]);
 
-            fetch(
-              "/content/collage.json?v=" +
-              Date.now(),
-              {
-                cache:"no-store"
-              }
-            )
-
-
-          ]);
-
-
-        if(
-          !artworkResponse.ok
-        ){
+        if(!artworkResponse.ok){
 
           throw new Error(
             "Could not load artworks.json"
@@ -1596,10 +1389,7 @@
 
         }
 
-
-        if(
-          !collageResponse.ok
-        ){
+        if(!collageResponse.ok){
 
           throw new Error(
             "Could not load collage.json"
@@ -1607,41 +1397,30 @@
 
         }
 
-
         const artworkData =
           await artworkResponse.json();
-
 
         const collageData =
           await collageResponse.json();
 
-
         artworks =
-          Array.isArray(
-            artworkData.artworks
-          )
+          Array.isArray(artworkData.artworks)
             ? artworkData.artworks
             : [];
 
-
         collageLayout =
-          Array.isArray(
-            collageData.layout
-          )
+          Array.isArray(collageData.layout)
             ? collageData.layout
             : [];
-
 
         console.log(
           "Loaded collage layout:",
           collageLayout
         );
 
-
         buildSingleColumn();
 
       }
-
       catch(error){
 
         console.error(
@@ -1649,55 +1428,37 @@
           error
         );
 
-
-        artworkGallery.innerHTML =
-          `
+        artworkGallery.innerHTML = `
           <div class="gallery-loading">
             Portfolio could not load.
           </div>
-          `;
+        `;
 
       }
 
     }
 
-
     /* =========================
-       RESIZE
+       WINDOW RESIZE
        ========================= */
 
     let resizeTimer;
 
+    window.addEventListener("resize", () => {
 
-    window.addEventListener(
-      "resize",
-      () => {
+      clearTimeout(resizeTimer);
 
-        clearTimeout(
-          resizeTimer
-        );
+      resizeTimer = setTimeout(() => {
 
+        if(currentView === "collage"){
 
-        resizeTimer =
-          setTimeout(
-            () => {
+          updateCollageHeight();
 
-              if(
-                currentView ===
-                "collage"
-              ){
+        }
 
-                updatePublicCollageScale();
+      },100);
 
-              }
-
-            },
-            100
-          );
-
-      }
-    );
-
+    });
 
     /* =========================
        LIGHTBOX
@@ -1705,138 +1466,174 @@
 
     function getScrollbarWidth(){
 
-      return (
+      return(
         window.innerWidth -
-        document
-          .documentElement
-          .clientWidth
+        document.documentElement.clientWidth
       );
 
     }
-
 
     function openLightbox(
       src,
-      alt
+      alt,
+      startTime = 0
     ){
 
-      lightboxImg.src =
-        src;
+      lightboxVideo.pause();
 
+      lightboxVideo.onloadedmetadata = null;
 
-      lightboxImg.alt =
-        alt || "";
+      lightboxVideo.removeAttribute("src");
 
+      lightboxVideo.load();
 
-      document
-        .documentElement
-        .style
-        .setProperty(
-          "--sbw",
-          getScrollbarWidth() +
-          "px"
+      lightboxVideo.hidden = true;
+
+      lightboxImg.hidden = true;
+
+      lightboxImg.removeAttribute("src");
+
+      /* =====================
+         VIDEO LIGHTBOX
+         ===================== */
+
+      if(isVideo(src)){
+
+        lightboxVideo.hidden = false;
+
+        lightboxVideo.muted = true;
+
+        lightboxVideo.loop = true;
+
+        lightboxVideo.controls = true;
+
+        lightboxVideo.setAttribute(
+          "aria-label",
+          alt || "Video artwork"
         );
 
+        lightboxVideo.onloadedmetadata = () => {
 
-      document.body
-        .classList
-        .add(
-          "lock-scroll"
-        );
+          if(Number.isFinite(startTime)){
 
+            try{
 
-      lightbox
-        .classList
-        .add(
-          "open"
-        );
+              lightboxVideo.currentTime =
+                startTime;
 
-    }
+            }
+            catch(error){
 
+              console.warn(error);
 
-    function closeLightbox(){
-
-      lightbox
-        .classList
-        .remove(
-          "open"
-        );
-
-
-      document.body
-        .classList
-        .remove(
-          "lock-scroll"
-        );
-
-
-      setTimeout(
-        () => {
-
-          if(
-            !lightbox
-              .classList
-              .contains(
-                "open"
-              )
-          ){
-
-            lightboxImg.src =
-              "";
+            }
 
           }
 
-        },
-        240
+        };
+
+        lightboxVideo.src = src;
+
+        lightboxVideo.play().catch(() => {});
+
+      }
+
+      /* =====================
+         IMAGE LIGHTBOX
+         ===================== */
+
+      else{
+
+        lightboxImg.hidden = false;
+
+        lightboxImg.src = src;
+
+        lightboxImg.alt = alt || "";
+
+      }
+
+      document.documentElement.style.setProperty(
+        "--sbw",
+        getScrollbarWidth() + "px"
       );
+
+      document.body.classList.add(
+        "lock-scroll"
+      );
+
+      lightbox.classList.add("open");
+
+      syncVideoPlayback();
 
     }
 
+    function closeLightbox(){
 
-    lightboxClose
-      .addEventListener(
-        "click",
-        event => {
+      lightbox.classList.remove("open");
 
-          event.preventDefault();
-          event.stopPropagation();
+      document.body.classList.remove(
+        "lock-scroll"
+      );
+
+      lightboxVideo.pause();
+
+      setTimeout(() => {
+
+        if(!lightbox.classList.contains("open")){
+
+          lightboxImg.removeAttribute("src");
+
+          lightboxImg.hidden = true;
+
+          lightboxVideo.onloadedmetadata = null;
+
+          lightboxVideo.removeAttribute("src");
+
+          lightboxVideo.load();
+
+          lightboxVideo.hidden = true;
+
+        }
+
+      },240);
+
+      syncVideoPlayback();
+
+    }
+
+    lightboxClose.addEventListener(
+      "click",
+      event => {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        closeLightbox();
+
+      }
+    );
+
+    lightbox.addEventListener(
+      "click",
+      event => {
+
+        if(event.target === lightbox){
 
           closeLightbox();
 
         }
-      );
 
-
-    lightbox
-      .addEventListener(
-        "click",
-        event => {
-
-          if(
-            event.target ===
-            lightbox
-          ){
-
-            closeLightbox();
-
-          }
-
-        }
-      );
-
+      }
+    );
 
     window.addEventListener(
       "keydown",
       event => {
 
         if(
-          event.key ===
-          "Escape" &&
-          lightbox
-            .classList
-            .contains(
-              "open"
-            )
+          event.key === "Escape" &&
+          lightbox.classList.contains("open")
         ){
 
           closeLightbox();
@@ -1845,7 +1642,6 @@
 
       }
     );
-
 
     /* =========================
        START
@@ -1854,7 +1650,6 @@
     loadPortfolioData();
 
   </script>
-
 
 </body>
 
