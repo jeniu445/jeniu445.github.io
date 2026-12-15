@@ -93,6 +93,12 @@
           "image": "/images/projects/gif_project4.gif"
         },
         {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-10.05.43 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-14-at-10.06.46 pm.png"
+        },
+        {
           "type": "gif",
           "width": "full",
           "image": "/images/projects/screenrecording2026-12-14at10.01.47pm-ezgif.com-video-to-gif-converter.gif"
