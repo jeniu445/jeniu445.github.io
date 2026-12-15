@@ -125,11 +125,16 @@
           "video": "/images/projects/Jennifer_Adler.mp4"
         },
         {
-          "type": "text_image",
-          "image_position": "right",
-          "ratio": "2-3",
-          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself.",
-          "image": "/images/projects/screenshot-2026-12-14-at-9.23.58 pm.png"
+          "type": "text",
+          "width": "full",
+          "align": "right",
+          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.23.58 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-14-at-9.27.05 pm.png"
         }
       ]
     },
