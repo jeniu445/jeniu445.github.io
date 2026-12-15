@@ -146,6 +146,12 @@
           "width": "medium",
           "align": "left",
           "text": "Using the Wikipedia API, I created a real-time visualization that responds to changes in word definitions. I was interested in exploring the evolving nature of language and how our collective understanding of a word shifts as society progresses. By translating these changes into a dynamic visual composition, I wanted to capture how language is not fixed, but continuously shaped by our changing cultural values, perspectives, and experiences."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.53.16 pm.png",
+          "image2": "/images/projects/jennifer_word-ezgif.com-video-to-gif-converter.gif"
         }
       ]
     },
