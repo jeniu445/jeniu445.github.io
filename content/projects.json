@@ -126,10 +126,10 @@
           "image": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
         },
         {
-          "type": "two_images",
+          "type": "video_image",
           "ratio": "1-1",
-          "image1": "/images/projects/screenrecording2026-12-14at10.28.05pm-ezgif.com-video-to-gif-converter.gif",
-          "image2": "/images/projects/installation-ezgif.com-video-to-gif-converter.gif"
+          "image": "/images/projects/installation-ezgif.com-video-to-gif-converter.gif",
+          "video": "/images/projects/jennifer_1.mp4"
         }
       ]
     },
