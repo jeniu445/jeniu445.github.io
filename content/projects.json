@@ -112,7 +112,20 @@
       "title": "TouchDesigner Exploration",
       "slug": "TouchDesigner-Exploration",
       "banner": "/images/projects/img_6799.jpg",
-      "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself."
+      "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself.",
+      "blocks": [
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Audio Reactive Visuals"
+        },
+        {
+          "type": "text",
+          "width": "medium",
+          "align": "left",
+          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
+        }
+      ]
     },
     {
       "title": "Changing",
