@@ -124,6 +124,12 @@
           "ratio": "1-1",
           "text": "To recreate the organic structure of a plant, I used L-systems, which generate complex branching patterns through a set of recursive rules inspired by natural growth. I then integrated MediaPipe hand tracking to translate the audience's physical gestures into changes in the flower's growth, bloom, rotation, and scale. By combining procedural generation with computer vision, I was able to create a responsive digital organism that feels organic despite being entirely computational.",
           "image": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenrecording2026-12-14at10.28.05pm-ezgif.com-video-to-gif-converter.gif",
+          "image2": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
         }
       ]
     },
