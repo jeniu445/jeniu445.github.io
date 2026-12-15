@@ -1,8 +1,8 @@
 {
   "projects": [
     {
-      "title": "The Unconventional",
-      "slug": "the-unconventional",
+      "title": "The Unconventional Snout",
+      "slug": "the-unconventional-snout",
       "banner": "/images/projects/img_6905-2.jpg",
       "description": "Created as a trailer for the 65th Ann Arbor Film Festival, this 36-second hand-drawn animation depicts an unconventional Borzoi whose piano-shaped body grows longer with each step. The animation gradually descends into chaos as the dog and music become intertwined, ultimately transforming into the festival’s logo. Through its playful absurdity and combination of traditional hand-drawn techniques with digital experimentation, the piece reflects the festival’s appreciation for unconventional filmmaking and creative exploration across mediums.",
       "blocks": [
@@ -18,11 +18,6 @@
           "image2": "/images/projects/untitled_artwork-76.png"
         }
       ]
-    },
-    {
-      "title": "TouchDesigner Exploration",
-      "slug": "TouchDesigner-Exploration",
-      "banner": "/images/projects/img_6799.jpg"
     },
     {
       "title": "Force of Light ",
@@ -112,6 +107,11 @@
       "url": "/follow-the-red.html",
       "description": "",
       "blocks": []
+    },
+    {
+      "title": "TouchDesigner Exploration",
+      "slug": "TouchDesigner-Exploration",
+      "banner": "/images/projects/img_6799.jpg"
     },
     {
       "title": "Changing",
