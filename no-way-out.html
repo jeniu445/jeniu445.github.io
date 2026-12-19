@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170b09">
+<meta name="description" content="No Way Out — an original 3D platform game by Jennifer Niu. Character modeling, rigging, world-building and Unity development.">
+<title>No Way Out — Jennifer Niu</title>
+<style>
+@font-face{font-family:SpaceMono;src:url("fonts/SpaceMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SpaceMono;src:url("fonts/SpaceMono-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("images/no-way-out/BarlowCondensed-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{--ink:#1c110f;--night:#180b0a;--red:#e63322;--paper:#f5eee1;--cream:#fff9ee;--muted:#786d64;--line:#cdbfb0;--max:1160px;--mono:SpaceMono,"Courier New",monospace;--display:"Barlow Condensed",Impact,"Arial Black","Franklin Gothic Heavy",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65}
+body.locked{overflow:hidden}
+body.page-exit{opacity:0;transition:opacity .2s ease}
+a{color:inherit}
+button{font:inherit}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #47b8b5;outline-offset:5px}
+img,video{display:block;width:100%;max-width:100%;height:auto}
+figure{margin:0;min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.04}
+p+p{margin-top:1em}
+p{max-width:72ch}
+nav{height:64px;background:var(--night);color:#fdf3e4;display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,60px);padding:0 20px;font-weight:700;border-bottom:1px solid #4f2923;font-size:14px}
+nav a{text-decoration:none;transition:opacity .2s}
+nav a:hover{opacity:.5}
+nav a[aria-current=page]{color:#ff6a55}
+.hero{background:var(--night);color:var(--cream);position:relative;overflow:hidden}
+.hero-inner{max-width:1440px;margin:auto;display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;min-height:620px;padding:clamp(32px,5vw,84px);gap:12px}
+.hero-copy{z-index:1;position:relative;padding:12px 0}
+.kicker{font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;line-height:1.5}
+.hero .kicker{color:#e6b8a8}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(80px,10.1vw,158px);letter-spacing:-.055em;line-height:.79;color:#ff4930;margin:28px 0 25px;transform:rotate(-2deg);transform-origin:left center}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 span:nth-child(2){color:#fbefda;letter-spacing:-.025em}
+.hero-description{font-size:clamp(13px,1.1vw,16px);max-width:420px;color:#f3decb}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:25px}
+.play{background:#ff4930;color:#180b0a;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:16px;text-decoration:none;padding:15px 22px;line-height:1.2;border:1px solid #ff4930;transition:background .2s,transform .2s}
+.play:hover{background:#f9e9d4;border-color:#f9e9d4;transform:translateY(-2px)}
+.hero-art{position:relative;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.hero-art img{width:100%;height:auto;object-fit:contain;filter:saturate(1.12);box-shadow:0 0 65px rgba(230,51,34,.09)}
+.hero-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--night),transparent 6%,transparent 94%,var(--night)),linear-gradient(0deg,var(--night),transparent 7%,transparent 94%,var(--night))}
+.hero-credit{position:absolute;bottom:0;right:0;z-index:2;color:#dbb7ad;font-size:10px}
+.meta-bar{border-bottom:1px solid #4f2923;background:#28110f;color:#ffe3d1}
+.meta-inner{max-width:var(--max);margin:auto;display:grid;grid-template-columns:1fr 1fr 1.15fr;padding:18px 24px;gap:16px}
+.meta-item{border-left:1px solid #744138;padding-left:16px}
+.meta-item b{display:block;font-size:10px;letter-spacing:.12em;color:#ee987e;text-transform:uppercase;margin-bottom:4px}
+.meta-item span{font-size:12px}
+.local-nav{display:flex;justify-content:center;gap:clamp(14px,4vw,48px);background:var(--paper);border-bottom:1px solid var(--line);padding:17px 20px;flex-wrap:wrap}
+.local-nav a{font-size:12px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;font-weight:700;transition:color .2s}
+.local-nav a:hover{color:#bb261c}
+.wrap{width:min(calc(100% - 64px),var(--max));margin:auto}
+.section{padding:clamp(55px,7vw,108px) 0;scroll-margin-top:24px}
+.section+.section{border-top:1px solid var(--line)}
+.section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr);align-items:end;gap:32px;margin-bottom:35px}
+.eyebrow{font-size:clamp(17px,1.65vw,22px);color:#ac281c;font-weight:700;text-transform:uppercase;letter-spacing:.10em;line-height:1.4;margin-bottom:13px}
+.display-title{font-family:var(--display);font-weight:700;letter-spacing:-.04em;font-size:clamp(44px,6.15vw,80px);line-height:.93}
+.lead{font-size:14px;line-height:1.75;color:#51433a}
+.intro-grid{display:grid;grid-template-columns:1.28fr .72fr;gap:16px;align-items:start}
+.media-figure{display:flex;flex-direction:column;gap:9px}
+.photo{cursor:zoom-in;display:block;border:0;padding:0;background:#332b28;width:100%;overflow:hidden;border-radius:0}
+.photo img{transition:transform .25s ease,opacity .25s ease;object-fit:contain}
+.photo:hover img{transform:scale(.985);opacity:.94}
+.media-figure video{background:#171413;object-fit:contain}
+figcaption{font-family:var(--mono);font-size:13px;font-weight:400;line-height:1.5;color:#66554a;padding:0 1px;min-height:2.9em;text-align:left}
+.image-dark figcaption,.dark figcaption,.gameplay figcaption{color:#ddc7ba}
+.story-note{padding:25px;border:1px solid var(--line);background:#fcf5e9}
+.story-note .kicker{color:#a22419;margin-bottom:8px}
+.story-note p{font-size:13px;color:#4c3d35}
+.story-note .photo{margin-top:16px}
+.subheading{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,49px);letter-spacing:-.025em}
+.dark{background:#251311;color:var(--cream)}
+.dark .lead{color:#e0c5b8}
+.dark .eyebrow{color:#ff8067}
+.character-feature{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(22px,5vw,58px);align-items:start}
+.main-portrait{display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+.main-portrait .photo{background:#363636}
+.character-copy{align-self:center}
+.character-copy h3{margin:0 0 16px}
+.character-copy p{font-size:14px;color:#ddc4b6}
+.character-copy .kicker{color:#ff9279;margin-bottom:12px}
+.specs{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.specs span{padding:6px 9px;border:1px solid #775148;color:#f0d0bf;font-size:11px}
+.model-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:27px;align-items:start}
+.model-grid .media-figure video,.model-grid .photo img{aspect-ratio:4/3;object-fit:contain; background:#302b29}
+.animator{margin-top:36px;display:grid;grid-template-columns:.35fr .65fr;gap:26px;align-items:center;border-top:1px solid #745048;padding-top:27px}
+.animator h3{font-family:var(--display);font-size:32px;letter-spacing:-.02em;margin-bottom:14px}
+.animator p{color:#ddc4b6;font-size:13px}
+.npc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:12px;margin-top:56px;align-items:stretch}
+.npc{padding-top:22px;border-top:1px solid #745048;display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-width:0}
+@supports (grid-template-rows:subgrid){@media(min-width:721px){.npc{grid-row:span 3;grid-template-rows:subgrid;row-gap:12px}}}
+.npc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:0}
+.npc h3{font-family:var(--display);font-size:clamp(32px,4vw,50px);letter-spacing:-.025em}
+.npc-head span{font-size:11px;color:#ff957d;text-transform:uppercase;font-weight:700}
+.npc p{color:#ddc4b6;min-height:0;margin:0;font-size:13px}
+.npc-media{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.npc-media figure:first-child{grid-column:1/-1}
+.npc-media video,.npc-media .photo img{aspect-ratio:4/3;object-fit:contain;background:#363636}
+.npc-media figure:first-child video{aspect-ratio:16/10}
+.house-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;align-items:start}
+.house-grid video,.house-grid img{aspect-ratio:4/5;object-fit:contain;background:#363636}
+.house-final{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px;align-items:start}
+.house-final img{aspect-ratio:16/10;object-fit:contain;background:#1d1311}
+.assets-title{margin:54px 0 20px;font-size:34px;font-family:var(--display);font-weight:700;letter-spacing:-.025em}
+.asset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 13px;align-items:start;container-type:inline-size}
+.asset-grid .photo img{aspect-ratio:5/4;object-fit:contain;background:#3c3c3c}
+.asset-grid .wide{grid-column:span 2}
+.asset-grid .wide .photo img{aspect-ratio:2/1}
+@supports (height:1cqi){.asset-grid .photo img,.asset-grid .wide .photo img{aspect-ratio:auto;height:calc((100cqi - 39px) / 5)}@media(max-width:1020px){.asset-grid .photo img,.asset-grid .wide .photo img{height:calc((100cqi - 26px) * .2666667)}}@media(max-width:720px){.asset-grid .photo img{height:calc((100cqi - 10px) * .4)}.asset-grid .wide .photo img{height:auto;aspect-ratio:2/1}}}
+.gameplay{background:#311a16;color:var(--cream);border-top:6px solid #e63322}
+.gameplay .lead{color:#e8d2c2}
+.gameplay .eyebrow{color:#ff9279}
+.gameplay .section-heading{margin-bottom:36px}
+.challenge{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);gap:clamp(20px,4vw,45px);padding:38px 0;border-top:1px solid #805247;align-items:start}
+.challenge .challenge-label{font-size:clamp(15px,1.4vw,18px);color:#ff9279;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.challenge h3{font-family:var(--display);font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;margin-bottom:18px}
+.challenge p{font-size:14px;color:#e8d2c2}
+.challenge-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.challenge-media .wide{grid-column:1/-1}
+.challenge-media .photo img,.challenge-media video{background:#211411;aspect-ratio:4/3;object-fit:contain}
+.challenge-media .wide video{aspect-ratio:16/9;object-fit:contain}
+.final-note{border-block:1px solid var(--line);padding:18px 0;display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:#51433a}
+.final-note strong{color:#ac281c}
+.end{background:var(--night);color:var(--cream);padding:70px 0}
+.end-inner{display:flex;align-items:center;justify-content:space-between;gap:35px;flex-wrap:wrap}
+.end-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:min(100%,235px)}
+.back-portfolio{border:1px solid #f5e8d2;color:#f5e8d2;background:transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;padding:15px 22px;line-height:1.2;transition:color .2s,background .2s,transform .2s}
+.back-portfolio:hover{color:var(--night);background:#f5e8d2;transform:translateY(-2px)}
+.end h2{font-family:var(--display);font-size:clamp(48px,8vw,97px);font-weight:700;letter-spacing:-.05em;color:#ff4930}
+.end p{color:#cfb3a5;margin-top:14px}
+.footer{background:var(--night);border-top:1px solid #61372c;color:#ceb4a5;padding:22px 0}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px}
+.footer a{text-decoration:none;color:#f5e8d2;font-weight:bold}
+.footer a:hover{color:#ff6550}
+.lightbox{padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:transparent;overflow:hidden;color:white;opacity:0;transition:opacity .2s}
+.lightbox[open]{display:grid;place-items:center;opacity:1}
+.lightbox::backdrop{background:rgba(13,7,6,.92)}
+.lightbox img{width:auto;height:auto;max-width:92vw;max-height:85dvh;object-fit:contain}
+.lightbox button{position:absolute;right:22px;top:18px;border:0;background:none;color:white;font-size:32px;cursor:pointer;padding:9px;line-height:1;z-index:1}
+@media(max-width:1020px){.hero-inner{min-height:530px;padding:48px 32px}.hero h1{font-size:clamp(66px,10vw,112px)}.hero-credit{display:none}.asset-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.wrap{width:calc(100% - 36px)}.hero-inner{display:flex;flex-direction:column;gap:0;padding:39px 20px 18px;min-height:0;align-items:stretch}.hero h1{font-size:clamp(64px,17vw,118px);margin-top:25px}.hero-art{margin-top:28px}.hero-art img{max-height:450px;object-fit:contain}.hero-art:after{background:linear-gradient(0deg,var(--night),transparent 8%,transparent 94%,var(--night))}.meta-inner{grid-template-columns:1fr 1fr;padding:15px 18px;gap:13px}.meta-item:last-child{grid-column:1/-1}.local-nav{gap:12px 19px;padding:13px 18px}.local-nav a{font-size:10px}.section-heading{grid-template-columns:1fr;gap:16px;margin-bottom:25px}.intro-grid,.character-feature,.animator,.challenge{grid-template-columns:1fr}.model-grid{grid-template-columns:1fr 1fr}.model-grid figure:last-child{grid-column:1/-1}.npc-grid{grid-template-columns:1fr;gap:36px;margin-top:42px}.npc{display:flex;flex-direction:column;gap:12px}.npc p{min-height:0;margin-bottom:6px}.house-grid{grid-template-columns:1fr 1fr}.house-grid figure:last-child{grid-column:1/-1}.house-grid figure:last-child video{aspect-ratio:16/10}.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.asset-grid .wide{grid-column:span 2}.challenge{padding:27px 0}.end{padding:50px 0}.end-inner{gap:22px}.end-actions{width:100%;max-width:320px}nav{height:56px}.story-note{padding:19px}}
+@media(max-width:400px){.hero h1{font-size:16.5vw}.meta-item{padding-left:10px}.meta-item span{font-size:11px}.challenge-media{gap:10px}.house-final{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="about.html">About</a>
+</nav>
+<main>
+<header class="hero">
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="kicker">Jennifer Niu · 3D game development</p>
+<h1><span>NO WAY</span><span>OUT.</span></h1>
+<p class="hero-description">Satan’s son has something to prove. A mischievous 3D platform game about collecting lost souls, surviving the human realm, and earning his way home.</p>
+<div class="hero-actions"><a class="play" href="https://eecs298.com/student_data/jeniu/Hw12/builds/2026_12_13_21_18_12/index.html" target="_blank" rel="noopener">Play the game <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="hero-art"><img src="images/no-way-out/house-5.webp" alt="The red devil protagonist standing outside the illuminated Hell House" fetchpriority="high"><span class="hero-credit">In-game scene / Hell House</span></div>
+</div>
+<div class="meta-bar"><div class="meta-inner">
+<div class="meta-item"><b>Course</b><span>EECS 298 · University of Michigan</span></div>
+<div class="meta-item"><b>Tools</b><span>Blender · Unity · C#</span></div>
+<div class="meta-item"><b>Role</b><span>Solo project · Character / world design, rigging, animation &amp; gameplay</span></div>
+</div></div>
+</header>
+<div class="local-nav" role="navigation" aria-label="Project sections"><a href="#story">Premise</a><a href="#characters">Characters</a><a href="#world">World building</a><a href="#gameplay">Gameplay</a></div>
+<section class="section wrap" id="story">
+<div class="section-heading"><div><p class="eyebrow">The premise</p><h2 class="display-title">Welcome to Hell.</h2></div><p class="lead">I wanted to give the underworld a playful, odd little personality through original characters, exaggerated forms and a brightly stylized world, rather than make a horror game.</p></div>
+<div class="intro-grid">
+<figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge The player in his bedroom — the opening in-game scene."><img src="images/no-way-out/intro-1.webp" alt="The player in his bedroom — the opening in-game scene." width="1800" height="1008" loading="lazy" decoding="async"></button><figcaption>The player in his bedroom — the opening in-game scene</figcaption></figure>
+<div class="story-note"><p class="kicker">A letter from Dad</p><p>The player finds a key, enters the Hell House and discovers a letter from Satan in his bedroom. To prove himself worthy of being Satan’s son, he must venture into the human realm and collect souls. A door opens into the first of three challenges.</p><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Bedroom layout in Blender"><img src="images/no-way-out/intro-2.webp" alt="Bedroom layout in Blender" width="1482" height="1024" loading="lazy" decoding="async"></button><figcaption>Bedroom layout in Blender</figcaption></figure></div>
+</div>
+</section>
+<div class="dark"><section class="section wrap" id="characters">
+<div class="section-heading"><div><p class="eyebrow">Character design &amp; 3D modeling</p><h2 class="display-title">Meet the cast.</h2></div><p class="lead">Three original characters, modeled and rigged in Blender, bring the story to life. I used simple silhouettes, texture painting and emissive materials to tie their visual identities together.</p></div>
+<div class="character-feature">
+<div class="main-portrait"><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Face details · painted texture and red silhouette"><img src="images/no-way-out/character-4.webp" alt="Face details · painted texture and red silhouette" width="1014" height="738" loading="lazy" decoding="async"></button><figcaption>Face details · painted texture and red silhouette</figcaption></figure></div>
+<div class="character-copy"><p class="kicker">Playable character</p><h3 class="subheading">Satan’s son</h3><p>The little devil is the character the player controls. I kept his rounded face, red body and expressive proportions intentionally simple, using texture painting and emission shaders to create a playful visual style that carries through the environments.</p><p>I built his model and armature in Blender and brought the rigged actions into Unity, where I configured the Animator Controller and parameters to connect his animations to gameplay.</p><div class="specs"><span>Modeling</span><span>Texture paint</span><span>Armature</span><span>Animation</span></div></div>
+</div>
+<div class="model-grid"><figure class="media-figure "><video controls preload="none" poster="images/no-way-out/character-1-poster.webp" muted loop playsinline data-loop aria-label="Final model · motion study"><source src="images/no-way-out/character-1.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Final model · motion study</figcaption></figure> <figure class="media-figure "><video controls preload="none" poster="images/no-way-out/character-2-poster.webp" muted loop playsinline data-loop aria-label="Armature and rig · Blender"><source src="images/no-way-out/character-2.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Armature and rig · Blender</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Untextured character model"><img src="images/no-way-out/character-3.webp" alt="Untextured character model" width="578" height="738" loading="lazy" decoding="async"></button><figcaption>Untextured character model</figcaption></figure></div>
+<div class="animator"><div><p class="kicker" style="color:#ff9279;margin-bottom:8px">Blender → Unity</p><h3>From rig to runtime.</h3><p>The game’s animations are driven by the Animator Controller. The transitions and parameters link actions made in Blender to the player’s behavior inside Unity.</p></div><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Unity Animator Controller · state transitions and parameters"><img src="images/no-way-out/character-5.webp" alt="Unity Animator Controller · state transitions and parameters" width="1800" height="941" loading="lazy" decoding="async"></button><figcaption>Unity Animator Controller · state transitions and parameters</figcaption></figure></div>
+<div class="npc-grid">
+<article class="npc"><div class="npc-head"><h3>Hellhound</h3><span>NPC · Guide</span></div><p>The Hellhound introduces each challenge and guides the player through the game. His dark, round silhouette and glowing red eyes keep him recognizable even in the dimmer environments.</p><div class="npc-media"><figure class="media-figure "><video controls preload="none" poster="images/no-way-out/hound-1-poster.webp" muted loop playsinline data-loop aria-label="Hellhound model · profile"><source src="images/no-way-out/hound-1.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Hellhound model · profile</figcaption></figure> <figure class="media-figure "><video controls preload="none" poster="images/no-way-out/hound-2-poster.webp" muted loop playsinline data-loop aria-label="Front view · animation study"><source src="images/no-way-out/hound-2.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Front view · animation study</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Untextured rig · Blender"><img src="images/no-way-out/hound-3.webp" alt="Untextured rig · Blender" width="832" height="710" loading="lazy" decoding="async"></button><figcaption>Untextured rig · Blender</figcaption></figure></div></article>
+<article class="npc"><div class="npc-head"><h3>Grim Reaper</h3><span>NPC · Soul collector</span></div><p>At the end of each challenge, the player delivers the collected souls to the Grim Reaper. The encounter unlocks the way to the next challenge.</p><div class="npc-media"><figure class="media-figure "><video controls preload="none" poster="images/no-way-out/reaper-1-poster.webp" muted loop playsinline data-loop aria-label="Grim Reaper · model and motion study"><source src="images/no-way-out/reaper-1.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Grim Reaper · model and motion study</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Textured rig and scythe"><img src="images/no-way-out/reaper-3.webp" alt="Textured rig and scythe" width="522" height="682" loading="lazy" decoding="async"></button><figcaption>Textured rig and scythe</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Untextured model and armature"><img src="images/no-way-out/reaper-4.webp" alt="Untextured model and armature" width="670" height="692" loading="lazy" decoding="async"></button><figcaption>Untextured model and armature</figcaption></figure></div></article>
+</div>
+</section></div>
+<section class="section wrap" id="world">
+<div class="section-heading"><div><p class="eyebrow">Environment design</p><h2 class="display-title">Home sweet Hell.</h2></div><p class="lead">The Hell House is the player’s starting point. I built the house and its interiors to establish the game’s atmosphere before the player ventures into the human realm.</p></div>
+<div class="house-grid"><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge House wireframe"><img src="images/no-way-out/house-1.webp" alt="House wireframe" width="990" height="1234" loading="lazy" decoding="async"></button><figcaption>House wireframe</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Textured house model"><img src="images/no-way-out/house-2.webp" alt="Textured house model" width="974" height="1270" loading="lazy" decoding="async"></button><figcaption>Textured house model</figcaption></figure> <figure class="media-figure "><video controls preload="none" poster="images/no-way-out/house-3-poster.webp" muted loop playsinline data-loop aria-label="House turnaround"><source src="images/no-way-out/house-3.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>House turnaround</figcaption></figure></div>
+<div class="house-final"><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge In-game view · entrance"><img src="images/no-way-out/house-4.webp" alt="In-game view · entrance" width="1784" height="1478" loading="lazy" decoding="async"></button><figcaption>In-game view · entrance</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge In-game view · player outside"><img src="images/no-way-out/house-5.webp" alt="In-game view · player outside" width="896" height="854" loading="lazy" decoding="async"></button><figcaption>In-game view · player outside</figcaption></figure></div>
+<h3 class="assets-title">Objects of the underworld</h3>
+<div class="asset-grid"><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Car · base mesh"><img src="images/no-way-out/objects-1.webp" alt="Car · base mesh" width="878" height="810" loading="lazy" decoding="async"></button><figcaption>Car · base mesh</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Car · textured model"><img src="images/no-way-out/objects-2.webp" alt="Car · textured model" width="822" height="632" loading="lazy" decoding="async"></button><figcaption>Car · textured model</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Lost soul · base model"><img src="images/no-way-out/objects-5.webp" alt="Lost soul · base model" width="920" height="904" loading="lazy" decoding="async"></button><figcaption>Lost soul · base model</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Lost soul · final material"><img src="images/no-way-out/objects-6.webp" alt="Lost soul · final material" width="858" height="758" loading="lazy" decoding="async"></button><figcaption>Lost soul · final material</figcaption></figure><figure class="media-figure wide"><button class="photo" type="button" aria-label="Enlarge Road · texture and geometry"><img src="images/no-way-out/objects-3.webp" alt="Road · texture and geometry" width="1800" height="1093" loading="lazy" decoding="async"></button><figcaption>Road · texture and geometry</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Skull · teleport object"><img src="images/no-way-out/objects-4.webp" alt="Skull · teleport object" width="1336" height="1014" loading="lazy" decoding="async"></button><figcaption>Skull · teleport object</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Door · transition object"><img src="images/no-way-out/objects-7.webp" alt="Door · transition object" width="850" height="868" loading="lazy" decoding="async"></button><figcaption>Door · transition object</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Maze · layout model"><img src="images/no-way-out/objects-8.webp" alt="Maze · layout model" width="1530" height="1028" loading="lazy" decoding="async"></button><figcaption>Maze · layout model</figcaption></figure><figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Graveyard · mesh layout"><img src="images/no-way-out/objects-9.webp" alt="Graveyard · mesh layout" width="1796" height="1200" loading="lazy" decoding="async"></button><figcaption>Graveyard · mesh layout</figcaption></figure><figure class="media-figure wide"><button class="photo" type="button" aria-label="Enlarge Graveyard · scene composition"><img src="images/no-way-out/objects-10.webp" alt="Graveyard · scene composition" width="1800" height="1099" loading="lazy" decoding="async"></button><figcaption>Graveyard · scene composition</figcaption></figure></div>
+</section>
+<div class="gameplay"><section class="section wrap" id="gameplay">
+<div class="section-heading"><div><p class="eyebrow">Gameplay &amp; Unity</p><h2 class="display-title">Find your way out.</h2></div><p class="lead">Across three challenges, the player navigates different environments, collects souls and returns them to the Reaper. I adapted the course-provided C# framework and connected the environments, character animations and interactions in Unity.</p></div>
+<article class="challenge"><div><p class="challenge-label">Challenge 01 · Road</p><h3>Cross at your own risk.</h3><p>The player appears in the middle of the road and must collect six lost souls. Cars kill the player on contact, so crossing safely is part of the challenge. Once the souls are returned to the Reaper, a staircase appears. The player must make it across without falling to reach the hospital.</p></div><div class="challenge-media"><figure class="media-figure wide"><video controls preload="none" poster="images/no-way-out/road-2-poster.webp" playsinline aria-label="Gameplay recording · road challenge"><source src="images/no-way-out/road-2.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Gameplay recording · road challenge</figcaption></figure> <figure class="media-figure "><video controls preload="none" poster="images/no-way-out/road-1-poster.webp" playsinline aria-label="Road layout and traffic in Unity"><source src="images/no-way-out/road-1.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Road layout and traffic in Unity</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Traffic and collectibles · Unity scene"><img src="images/no-way-out/road-3.webp" alt="Traffic and collectibles · Unity scene" width="1600" height="1108" loading="lazy" decoding="async"></button><figcaption>Traffic and collectibles · Unity scene</figcaption></figure></div></article>
+<article class="challenge"><div><p class="challenge-label">Challenge 02 · Hospital</p><h3>Time is running out.</h3><p>The player enters a hospital and speaks to the Hellhound, starting a 110-second countdown. Four lost souls must be collected as platforms appear throughout the space. The player must climb the obstacle course and reach the Grim Reaper at the top before time runs out, without falling into the kill plane below. Successfully delivering all four souls opens the way to the graveyard.</p></div><div class="challenge-media"><figure class="media-figure wide"><video controls preload="none" poster="images/no-way-out/hospital-1-poster.webp" playsinline aria-label="Hospital challenge · Timed gameplay"><source src="images/no-way-out/hospital-1.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Hospital challenge · Timed gameplay</figcaption></figure><figure class="media-figure "><video controls preload="none" poster="images/no-way-out/hospital-2-poster.webp" playsinline aria-label="Obstacle course · Platform layout"><source src="images/no-way-out/hospital-2.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Obstacle course · Platform layout</figcaption></figure><figure class="media-figure"><button class="photo" type="button" aria-label="Enlarge Hospital · Collectibles and checkpoint"><img src="images/no-way-out/hospital-3.webp" alt="Hospital · Collectibles and checkpoint" width="1800" height="982" loading="lazy" decoding="async"></button><figcaption>Hospital · Collectibles and checkpoint</figcaption></figure></div></article>
+<article class="challenge"><div><p class="challenge-label">Challenge 03 · Graveyard</p><h3>Lost in the graveyard.</h3><p>Four souls are hidden in a graveyard maze. Lights guide the player along the paths, and clicking a skull after finding a soul teleports the player back to the center. Once the final souls are collected, the game ends with a victory animation.</p></div><div class="challenge-media"><figure class="media-figure wide"><video controls preload="none" poster="images/no-way-out/maze-3-poster.webp" playsinline aria-label="Gameplay recording · graveyard maze"><source src="images/no-way-out/maze-3.mp4" type="video/mp4">Your browser does not support video playback.</video><figcaption>Gameplay recording · graveyard maze</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Maze layout in Unity"><img src="images/no-way-out/maze-1.webp" alt="Maze layout in Unity" width="1734" height="1366" loading="lazy" decoding="async"></button><figcaption>Maze layout in Unity</figcaption></figure> <figure class="media-figure "><button class="photo" type="button" aria-label="Enlarge Graveyard layout and lighting"><img src="images/no-way-out/maze-2.webp" alt="Graveyard layout and lighting" width="1448" height="1184" loading="lazy" decoding="async"></button><figcaption>Graveyard layout and lighting</figcaption></figure></div></article>
+
+</section></div>
+<section class="end"><div class="wrap end-inner"><div><h2>Think you can<br>make it out?</h2><p>Play the full original WebGL game.</p></div><div class="end-actions"><a class="play" href="https://eecs298.com/student_data/jeniu/Hw12/builds/2026_12_13_21_18_12/index.html" target="_blank" rel="noopener">Play No Way Out <span aria-hidden="true">↗</span></a><a class="back-portfolio" href="portfolio.html"><span aria-hidden="true">←</span> Back to Portfolio</a></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>Jennifer Niu · No Way Out</span><a href="projects.html">← Back to Projects</a></div></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged artwork"><button type="button" aria-label="Close enlarged image">×</button><img alt=""></dialog>
+<script>
+const lightbox=document.getElementById("lightbox");
+const largeImage=lightbox.querySelector("img");
+let lastFocus;
+document.querySelectorAll(".photo").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const img=button.querySelector("img");
+    lastFocus=button;
+    largeImage.src=img.currentSrc||img.src;
+    largeImage.alt=img.alt;
+    document.body.classList.add("locked");
+    lightbox.showModal();
+  });
+});
+function closeLightbox(){if(lightbox.open)lightbox.close()}
+lightbox.querySelector("button").addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox()});
+lightbox.addEventListener("close",()=>{
+  document.body.classList.remove("locked");
+  largeImage.removeAttribute("src");
+  if(lastFocus)lastFocus.focus({preventScroll:true});
+});
+document.querySelectorAll('nav a, .footer a, .back-portfolio').forEach(link=>{
+  link.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    event.preventDefault();
+    document.body.classList.add("page-exit");
+    setTimeout(()=>location.href=link.href,200);
+  });
+});
+window.addEventListener("pageshow",()=>document.body.classList.remove("page-exit"));
+const prefersMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
+if("IntersectionObserver" in window && !prefersMotion.matches){
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting){target.play().catch(()=>{});}
+      else target.pause();
+    }
+  },{threshold:.55});
+  document.querySelectorAll("video[data-loop]").forEach(v=>observer.observe(v));
+}
+</script>
+</body>
+</html>
