@@ -3,8 +3,9 @@
     {
       "title": "No Way Out (game development)",
       "slug": "no-way-out",
-      "description": "No Way Out is a 3D platform game that I developed as a solo project for a game development course at the University of Michigan. Using a provided C# framework that I adapted and extended for my game, I handled the artistic direction, character design, 3D modeling, rigging, animation, environment design, and Unity implementation.",
-      "banner": "/images/projects/screenshot-2026-12-01-at-4.55.34 pm.png"
+      "description": "",
+      "banner": "/images/projects/intro-1.webp",
+      "url": "/no-way-out.html"
     },
     {
       "title": "The Unconventional Snout (animation)",
