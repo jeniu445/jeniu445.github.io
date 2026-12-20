@@ -1,0 +1,249 @@
+{
+  "projects": [
+    {
+      "title": "No Way Out (game development)",
+      "slug": "no-way-out",
+      "description": "",
+      "banner": "/images/projects/intro-1.webp",
+      "url": "/no-way-out.html"
+    },
+    {
+      "title": "The Unconventional Snout (animation)",
+      "slug": "the-unconventional-snout",
+      "banner": "/images/projects/img_6905-2.jpg",
+      "description": "Created as a trailer for the 65th Ann Arbor Film Festival, this 36-second hand-drawn animation depicts an unconventional Borzoi whose piano-shaped body grows longer with each step. The animation gradually descends into chaos as the dog and music become intertwined, ultimately transforming into the festival’s logo. Through its playful absurdity and combination of traditional hand-drawn techniques with digital experimentation, the piece reflects the festival’s appreciation for unconventional filmmaking and creative exploration across mediums.",
+      "blocks": [
+        {
+          "type": "video",
+          "width": "full",
+          "video": "/images/projects/the_unconventional.mp4"
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/img_4283.jpg",
+          "image2": "/images/projects/untitled_artwork-76.png"
+        }
+      ]
+    },
+    {
+      "title": "Follow the Red (animation)",
+      "slug": "follow-the-red",
+      "banner": "/images/follow-the-red.jpg",
+      "url": "/follow-the-red.html",
+      "description": "",
+      "blocks": []
+    },
+    {
+      "title": "Changing (animation) ",
+      "slug": "changing",
+      "banner": "/images/changing.jpg",
+      "url": "/changing.html",
+      "description": "",
+      "blocks": []
+    },
+    {
+      "title": "TouchDesigner Exploration",
+      "slug": "TouchDesigner-Exploration",
+      "banner": "/images/projects/screenshot-2026-12-14-at-10.33.05 pm.png",
+      "description": "This collection documents a semester of exploring TouchDesigner as a creative medium. With my interests in both art and computer science, I was particularly drawn to its node-based programming environment as a bridge between technology and artistic expression. I wanted to explore how creative coding could expand my existing artistic practice, introducing new dimensions of movement, interactivity, and generative behavior to my work.\n\nThrough experimenting with procedural systems, particle simulations, real-time data, and human interaction, I became interested in how technology could not only enhance the way I create art but also reshape the way I approach the creative process itself.",
+      "blocks": [
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Audio Reactive Visuals"
+        },
+        {
+          "type": "video",
+          "width": "medium",
+          "video": "/images/projects/Jennifer_Adler.mp4"
+        },
+        {
+          "type": "text",
+          "width": "full",
+          "align": "right",
+          "text": "In collaboration with musician Brian Shankar Adler, I explored how sound could be interpreted through abstract imagery. Using datamoshing, I created audio-reactive visuals that distort and evolve in response to the music. I was particularly interested in capturing not only the rhythm of the sound but also its texture, energy, and atmosphere, allowing the visuals to become an abstract extension of the music itself."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.23.58 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-14-at-9.27.05 pm.png"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Real-Time Semantic Evolution"
+        },
+        {
+          "type": "text",
+          "width": "medium",
+          "align": "left",
+          "text": "Using the Wikipedia API, I created a real-time visualization that responds to changes in word definitions. I was interested in exploring the evolving nature of language and how our collective understanding of a word shifts as society progresses. By translating these changes into a dynamic visual composition, I wanted to capture how language is not fixed, but continuously shaped by our changing cultural values, perspectives, and experiences."
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-9.53.16 pm.png",
+          "image2": "/images/projects/jennifer_word-ezgif.com-video-to-gif-converter.gif"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Spatial Space"
+        },
+        {
+          "type": "text_image",
+          "image_position": "right",
+          "ratio": "2-1",
+          "text": "In this project, I explored how I could bring my existing animation beyond the confines of a screen and into a three-dimensional gallery space. I wanted to transform the experience of viewing my artwork into something more immersive and magical, allowing the audience to feel as though they were stepping into the world I had created rather than simply observing it. Through experimenting with space, scale, and movement, I explored how an existing artwork could take on a new life when experienced as an environment.",
+          "image": "/images/projects/gif_project4.gif"
+        },
+        {
+          "type": "two_images",
+          "ratio": "1-1",
+          "image1": "/images/projects/screenshot-2026-12-14-at-10.05.43 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-14-at-10.06.46 pm.png"
+        },
+        {
+          "type": "gif",
+          "width": "full",
+          "image": "/images/projects/screenrecording2026-12-14at10.01.47pm-ezgif.com-video-to-gif-converter.gif"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Interactive Botanical Installaion"
+        },
+        {
+          "type": "text",
+          "width": "medium",
+          "align": "left",
+          "text": "In this project, I explored the relationship between nature, technology, and human touch by creating an interactive digital flower that responds to hand gestures. I was particularly interested in recreating a natural process that typically takes place over an extended period of time, allowing the audience to experience and manipulate its growth within seconds.\n\nBy giving the audience control over the flower's growth, bloom, and movement, I wanted to explore the contradictions between natural growth and artificial control, while also considering how technology could offer new ways of experiencing and connecting with nature."
+        },
+        {
+          "type": "text_image",
+          "image_position": "left",
+          "ratio": "1-1",
+          "text": "To recreate the organic structure of a plant, I used L-systems, which generate complex branching patterns through a set of recursive rules inspired by natural growth. I then integrated MediaPipe hand tracking to translate the audience's physical gestures into changes in the flower's growth, bloom, rotation, and scale. By combining procedural generation with computer vision, I was able to create a responsive digital organism that feels organic despite being entirely computational.",
+          "image": "/images/projects/screenshot-2026-12-14-at-10.33.00 pm.png"
+        },
+        {
+          "type": "video_image",
+          "ratio": "1-1",
+          "image": "/images/projects/installation-ezgif.com-video-to-gif-converter.gif",
+          "video": "/images/projects/jennifer_1.mp4"
+        }
+      ]
+    },
+    {
+      "title": "Force of Light (sculpture)",
+      "slug": "force-of-light",
+      "banner": "/images/projects/screenshot-2026-08-17-at-3.36.20 pm.png",
+      "description": "In this project, I am building a wooden lampshade with a floral component to depict Chornobyl’s aftermath on its people and environment through materiality. \n\nBy combining wood and plant, I can engineer a structure that represents the man-made systems built to sustain daily life, and how human negligence and righteousness can consequently cause irreversible damage. \n\nThe living flower arrangement introduces fragility, growth, and decay. Through physically layering different materials with organic matter in one object, the piece comments on how man-made infrastructures can negatively affect the ecosystem around it.",
+      "blocks": [
+        {
+          "type": "image",
+          "width": "large",
+          "image": "/images/projects/img_6851.jpg"
+        },
+        {
+          "type": "text",
+          "width": "narrow",
+          "align": "left",
+          "text": "Rather than representing the explosion literally, the work focuses on what followed, contaminated landscapes, disrupted food chains, long-term illnesses among the animal and human population, and the way a disaster becomes embedded in everyday life."
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "image",
+          "width": "full",
+          "image": "/images/projects/screenshot-2026-08-17-at-3.36.20 pm.png"
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Inspiration & Ideation"
+        },
+        {
+          "type": "text_image",
+          "image_position": "right",
+          "ratio": "1-2",
+          "image": "/images/projects/screenshot-2026-08-29-at-4.25.20 pm.png",
+          "text": "Kosen Ohtsubo was an artist I drew most inspiration from for this project. His practice mainly combines organic material like plants with man-made objects to convey different concepts of harmony and destruction. I was really inspired by how nature breathes a different perspective to ordinary objects and wanted to incorporate it into my own work through a minimalist way. "
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "text",
+          "width": "full",
+          "align": "left",
+          "text": "The lamp’s familiar domestic form reflects how power plants become normalized within communities, while its polished exterior conceals a fragile infrastructure. The artificial light represents the explosion, contrasting with the Ikebana, which represents the surrounding environment. Unlike sunlight, the artificial light illuminates but does not sustain life, as the flowers gradually wilt and die. By bringing nature and technology into one object, the piece explores the contradiction of human inventions designed to support life but capable of causing immense harm."
+        },
+        {
+          "type": "spacer",
+          "size": "medium"
+        },
+        {
+          "type": "text_image",
+          "image_position": "right",
+          "ratio": "1-2",
+          "text": "Coming into the project, I had a general idea for the silhouette: a narrow structure about 3.5 feet tall. Two main challenges were preserving the arch while working with wood and securing the light. I designed a ring made of two halves that fit around the lamp, with its ends secured inside the wooden stand. This let me hold the light in place while maintaining the structure's minimalist aesthetic.",
+          "image": "/images/projects/img_2009.jpg"
+        },
+        {
+          "type": "heading",
+          "size": "medium",
+          "text": "Process"
+        },
+        {
+          "type": "image",
+          "width": "medium",
+          "image": "/images/projects/screenshot-2026-12-13-at-5.19.51 pm.png"
+        },
+        {
+          "type": "three_images",
+          "image1": "/images/projects/screenshot-2026-12-13-at-5.22.11 pm.png",
+          "image2": "/images/projects/screenshot-2026-12-13-at-5.22.18 pm.png",
+          "image3": "/images/projects/screenshot-2026-12-13-at-5.22.44 pm.png"
+        }
+      ]
+    },
+    {
+      "title": "Bench (sculpture)",
+      "slug": "bench",
+      "banner": "/images/bench.jpg",
+      "url": "/bench.html",
+      "description": "",
+      "blocks": []
+    },
+    {
+      "title": "Paper Forms (sculpture)",
+      "slug": "paper-forms",
+      "banner": "/images/paper-forms.jpg",
+      "url": "/paper-forms.html",
+      "description": "",
+      "blocks": []
+    }
+  ]
+}

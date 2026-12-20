@@ -7,15 +7,15 @@
 
   <style>
     @font-face {
-        font-family: "SpaceMono";
-        src: url("fonts/SpaceMono-Regular.woff2") format("woff2");
-        font-weight: 400;
+      font-family: "SpaceMono";
+      src: url("fonts/SpaceMono-Regular.woff2") format("woff2");
+      font-weight: 400;
     }
 
     @font-face {
-        font-family: "SpaceMono";
-        src: url("fonts/SpaceMono-Bold.woff2") format("woff2");
-        font-weight: 700;
+      font-family: "SpaceMono";
+      src: url("fonts/SpaceMono-Bold.woff2") format("woff2");
+      font-weight: 700;
     }
 
     :root{
@@ -23,14 +23,18 @@
       --text:#111;
       --t:200ms;
 
-      --gutter: 28px;
-      --content: 1020px;
+      --gutter:28px;
+      --content:1020px;
 
-      --row-gap: 7px;   /* ✅ consistent rhythm */
-      --col-gap: 14px;  /* inner grid spacing */
+      --row-gap:7px;
+      --col-gap:14px;
     }
 
-    *{ box-sizing:border-box; }
+    *{box-sizing:border-box;}
+
+    html{
+      scrollbar-gutter:stable;
+    }
 
     body{
       margin:0;
@@ -40,13 +44,14 @@
       opacity:0;
       transition:opacity var(--t) ease;
     }
+
     body.page-loaded{opacity:1;}
     body.page-exit{opacity:0;}
 
-    /* NAV */
     nav{
       position:absolute;
-      top:0; left:0;
+      top:0;
+      left:0;
       width:100%;
       display:flex;
       justify-content:center;
@@ -54,15 +59,17 @@
       padding:.9rem 0;
       z-index:10;
     }
+
     nav a{
       text-decoration:none;
       color:var(--text);
       font-size:.95rem;
       padding:.35rem .75rem;
-      font-weight: 700; 
+      font-weight:700;
       border-radius:999px;
       transition:background 150ms, transform 150ms;
     }
+
     nav a:hover{
       background:rgba(0,0,0,.06);
       transform:translateY(-1px);
@@ -74,19 +81,18 @@
     }
 
     .wrap{
-      width:min(var(--content), 100%);
+      width:min(var(--content),100%);
       margin:0 auto;
       display:flex;
       flex-direction:column;
-      gap: calc(var(--row-gap) * 7); /* ✅ 7px between rows */
+      gap:calc(var(--row-gap) * 7);
     }
 
-    /* Header row: title left, back right (same as Follow the Red) */
     .top{
       display:flex;
       align-items:flex-start;
       justify-content:space-between;
-      gap: calc(var(--row-gap) * 7);
+      gap:calc(var(--row-gap) * 7);
     }
 
     h1{
@@ -111,17 +117,17 @@
       user-select:none;
       white-space:nowrap;
     }
+
     .back:hover{
       opacity:.65;
       background:rgba(0,0,0,.05);
       transform:translateY(-1px);
     }
 
-    /* Row: blurb left + photo columns right */
     .intro{
       display:grid;
-      grid-template-columns: minmax(300px, 1fr) auto; /* text | photos */
-      gap: var(--col-gap);
+      grid-template-columns:minmax(300px,1fr) auto;
+      gap:var(--col-gap);
       align-items:start;
     }
 
@@ -129,66 +135,67 @@
       font-size:1rem;
       line-height:1.55;
       color:#111;
-      font-weight: 700; 
-      max-width: 520px;
+      font-weight:700;
+      max-width:520px;
     }
-    .blurb p{ margin:0; }
+
+    .blurb p{
+      margin:0;
+    }
 
     .photos{
       display:grid;
-      grid-template-columns: 1.226fr 0.8fr; /* two photo columns */
-      gap: var(--col-gap);
+      grid-template-columns:1.226fr .8fr;
+      gap:var(--col-gap);
       align-items:start;
     }
 
-    /* Column 1: one tall image */
     .col1{
       height:100%;
       overflow:hidden;
       background:#fff;
     }
+
     .col1 img{
       width:100%;
       height:auto;
       display:block;
     }
 
-    /* Column 2: two squares stacked */
     .col2{
       display:flex;
       flex-direction:column;
-      gap: var(--col-gap);
-      height: 100%;
+      gap:var(--col-gap);
+      height:100%;
     }
 
     .square{
       width:100%;
-      aspect-ratio: 1;   /* ✅ true square tiles */
+      aspect-ratio:1;
       overflow:hidden;
       background:#fff;
     }
+
     .square img{
       width:100%;
       height:100%;
-      object-fit:cover;      /* fills square cleanly */
+      object-fit:cover;
       display:block;
     }
 
-    /* Ideations header */
     h2{
-      margin: 10px 0 0;       /* slight separation while still tight */
+      margin:10px 0 0;
       font-size:1.05rem;
-      font-weight: 1000; 
+      font-weight:1000;
       letter-spacing:.14em;
       text-transform:uppercase;
       color:#000;
     }
 
-    /* 5 rows: one image each row */
     .idea-stack{
       display:flex;
       flex-direction:column;
-      gap: var(--row-gap);  /* keep same 7px rhythm */
+      gap:var(--row-gap);
     }
 
     .rowimg{
@@ -196,37 +203,138 @@
       overflow:hidden;
       background:#fff;
     }
+
     .rowimg img{
       width:100%;
       height:auto;
       display:block;
     }
 
-    /* Responsive */
-    @media (max-width: 980px){
+    main img{
+      cursor:zoom-in;
+    }
+
+    .back-bottom{
+      display:inline-block;
+      width:fit-content;
+      margin-top:60px;
+      color:#111;
+      text-decoration:none;
+      font-size:.85rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      transition:opacity 150ms ease;
+    }
+
+    .back-bottom:hover{
+      opacity:.45;
+    }
+
+    /* LIGHTBOX */
+
+    .project-lightbox{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:rgba(0,0,0,.88);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity 220ms ease;
+      z-index:9999;
+    }
+
+    .project-lightbox.open{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .project-lightbox img{
+      max-width:92vw;
+      max-height:92vh;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      opacity:0;
+      transform:scale(.955);
+      transition:
+        opacity 240ms ease,
+        transform 240ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .project-lightbox.open img{
+      opacity:1;
+      transform:scale(1);
+    }
+
+    .project-lightbox-close{
+      position:absolute;
+      top:20px;
+      right:26px;
+      border:0;
+      background:transparent;
+      color:#fff;
+      font-family:"Courier New",Courier,monospace;
+      font-size:32px;
+      cursor:pointer;
+      opacity:.7;
+      transition:opacity 140ms ease, transform 140ms ease;
+    }
+
+    .project-lightbox-close:hover{
+      opacity:1;
+      transform:scale(1.08);
+    }
+
+    @media (max-width:980px){
       .intro{
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
       }
-      .blurb{ max-width: 760px; }
+
+      .blurb{
+        max-width:760px;
+      }
+
       .photos{
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
       }
+
       .col2{
         flex-direction:row;
       }
+
       .square{
         flex:1;
-        aspect-ratio: 1 / 1;
+        aspect-ratio:1/1;
       }
     }
 
-    @media (max-width: 640px){
-      .col2{ flex-direction:column; }
+    @media (max-width:640px){
+      .col2{
+        flex-direction:column;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <div class="project-lightbox" id="projectLightbox">
+    <button
+      class="project-lightbox-close"
+      id="projectLightboxClose"
+      type="button"
+      aria-label="Close image"
+    >
+      ×
+    </button>
+
+    <img id="projectLightboxImg" src="" alt="">
+  </div>
+
   <nav>
     <a href="index.html" data-nav>Home</a>
     <a href="portfolio.html" data-nav>Portfolio</a>
@@ -236,42 +344,43 @@
   <main>
     <div class="wrap">
 
-      <!-- ROW 1: Title + Back -->
       <div class="top">
         <h1>Bench</h1>
         <a class="back" href="projects.html" data-nav>Back</a>
       </div>
 
-      <!-- ROW 2: Blurb left + photo columns right -->
       <section class="intro">
+
         <div class="blurb">
           <p>
-            This sculptural representation of a “useless bench” examines how the popularization of modernist design has been used by cities as a justification for creating hostile urban environments. Under the guise of efficiency, cleanliness, and progress, these spaces are increasingly designed to exclude—most visibly targeting unhoused populations, but ultimately affecting the public at large. By prioritizing control over care, modernist urban interventions often introduce physical and psychological barriers that discourage community building and human interaction. 
+            This sculptural representation of a “useless bench” examines how the popularization of modernist design has been used by cities as a justification for creating hostile urban environments. Under the guise of efficiency, cleanliness, and progress, these spaces are increasingly designed to exclude—most visibly targeting unhoused populations, but ultimately affecting the public at large. By prioritizing control over care, modernist urban interventions often introduce physical and psychological barriers that discourage community building and human interaction.
           </p>
         </div>
 
         <div class="photos">
-          <!-- Column 1: one photo -->
+
           <div class="col1">
             <img src="images/bench/col1.jpg" alt="Bench photo" loading="lazy">
           </div>
 
-          <!-- Column 2: two stacked squares -->
           <div class="col2">
+
             <div class="square">
               <img src="images/bench/sq1.jpg" alt="Bench square 1" loading="lazy">
             </div>
+
             <div class="square">
               <img src="images/bench/sq2.jpg" alt="Bench square 2" loading="lazy">
             </div>
+
           </div>
+
         </div>
+
       </section>
 
-      <!-- IDEATIONS header -->
       <h2>Ideations</h2>
 
-      <!-- 5 rows, each row one image -->
       <section class="idea-stack">
         <div class="rowimg"><img src="images/bench/idea1.jpg" alt="Ideation 1" loading="lazy"></div>
         <div class="rowimg"><img src="images/bench/idea2.jpg" alt="Ideation 2" loading="lazy"></div>
@@ -280,14 +389,18 @@
         <div class="rowimg"><img src="images/bench/idea5.jpg" alt="Ideation 5" loading="lazy"></div>
       </section>
 
+      <a class="back-bottom" href="projects.html" data-nav>
+        ← Back to Projects
+      </a>
+
     </div>
   </main>
 
   <script>
-    // fade in
-    window.addEventListener("load",()=>document.body.classList.add("page-loaded"));
+    window.addEventListener("load",()=>{
+      document.body.classList.add("page-loaded");
+    });
 
-    // smooth page transitions for nav links
     document.querySelectorAll("a[data-nav]").forEach(link=>{
       link.addEventListener("click",e=>{
         e.preventDefault();
@@ -296,10 +409,57 @@
       });
     });
 
-    // debug missing images
+    const lightbox = document.getElementById("projectLightbox");
+    const lightboxImg = document.getElementById("projectLightboxImg");
+    const closeBtn = document.getElementById("projectLightboxClose");
+
+    function openLightbox(img){
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || "";
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+
+      setTimeout(()=>{
+        if(!lightbox.classList.contains("open")){
+          lightboxImg.src = "";
+        }
+      },240);
+    }
+
+    document.querySelectorAll("main img").forEach(img=>{
+      img.addEventListener("click",()=>{
+        openLightbox(img);
+      });
+    });
+
+    closeBtn.addEventListener("click",e=>{
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    lightbox.addEventListener("click",e=>{
+      if(e.target === lightbox){
+        closeLightbox();
+      }
+    });
+
+    window.addEventListener("keydown",e=>{
+      if(e.key === "Escape" && lightbox.classList.contains("open")){
+        closeLightbox();
+      }
+    });
+
     document.querySelectorAll("img").forEach(img=>{
-      img.addEventListener("error",()=>console.error("Missing image:", img.src));
+      img.addEventListener("error",()=>{
+        console.error("Missing image:",img.src);
+      });
     });
   </script>
+
 </body>
 </html>

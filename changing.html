@@ -7,45 +7,51 @@
 
   <style>
     @font-face {
-        font-family: "SpaceMono";
-        src: url("fonts/SpaceMono-Regular.woff2") format("woff2");
-        font-weight: 400;
+      font-family:"SpaceMono";
+      src:url("fonts/SpaceMono-Regular.woff2") format("woff2");
+      font-weight:400;
     }
 
     @font-face {
-        font-family: "SpaceMono";
-        src: url("fonts/SpaceMono-Bold.woff2") format("woff2");
-        font-weight: 700;
+      font-family:"SpaceMono";
+      src:url("fonts/SpaceMono-Bold.woff2") format("woff2");
+      font-weight:700;
     }
+
     :root{
       --bg:#fff;
       --text:#111;
       --t:200ms;
 
-      --gutter: 28px;
-      --content: 1020px;
+      --gutter:28px;
+      --content:1020px;
 
-      --row-gap: 7px;     /* consistent with your other pages */
-      --col-gap: 14px;    /* spacing inside multi-column rows */
+      --row-gap:7px;
+      --col-gap:14px;
     }
 
     *{box-sizing:border-box;}
 
+    html{
+      scrollbar-gutter:stable;
+    }
+
     body{
       margin:0;
-      font-family:"Courier New", Courier, monospace;
+      font-family:"Courier New",Courier,monospace;
       background:var(--bg);
       color:var(--text);
       opacity:0;
       transition:opacity var(--t) ease;
     }
+
     body.page-loaded{opacity:1;}
     body.page-exit{opacity:0;}
 
-    /* NAV */
     nav{
       position:absolute;
-      top:0; left:0;
+      top:0;
+      left:0;
       width:100%;
       display:flex;
       justify-content:center;
@@ -53,15 +59,17 @@
       padding:.9rem 0;
       z-index:10;
     }
+
     nav a{
       text-decoration:none;
       color:var(--text);
       font-size:.95rem;
       padding:.35rem .75rem;
       border-radius:999px;
-      font-weight: 700; 
-      transition:background 150ms, transform 150ms;
+      font-weight:700;
+      transition:background 150ms,transform 150ms;
     }
+
     nav a:hover{
       background:rgba(0,0,0,.06);
       transform:translateY(-1px);
@@ -73,14 +81,13 @@
     }
 
     .wrap{
-      width:min(var(--content), 100%);
+      width:min(var(--content),100%);
       margin:0 auto;
       display:flex;
       flex-direction:column;
       gap:calc(var(--row-gap) * 7);
     }
 
-    /* Header row (same as Follow the Red) */
     .top{
       display:flex;
       align-items:flex-start;
@@ -106,77 +113,71 @@
       text-transform:uppercase;
       padding:.35rem .6rem;
       border-radius:999px;
-      transition:opacity 160ms ease, background 160ms ease, transform 160ms ease;
+      transition:opacity 160ms ease,background 160ms ease,transform 160ms ease;
       user-select:none;
       white-space:nowrap;
     }
+
     .back:hover{
       opacity:.65;
       background:rgba(0,0,0,.05);
       transform:translateY(-1px);
     }
 
-    /* Media blocks */
-    .media{
-      width:100%;
-      display:block;
-      background:#fff;
-    }
-
-    /* Row 2: single gif */
     .hero-gif{
       width:100%;
       overflow:hidden;
       background:#fff;
     }
+
     .hero-gif img{
       width:100%;
       height:auto;
       display:block;
-      object-fit:contain; /* no crop */
+      object-fit:contain;
     }
 
-    /* Row 3: paragraph */
     .para{
-      max-width: 760px;
+      max-width:760px;
       font-size:1rem;
       line-height:1.55;
       margin:0;
-      font-weight: 700; 
+      font-weight:700;
     }
 
-    /* Row 4: stack 3 gifs */
     .gif-stack{
       display:flex;
       flex-direction:column;
       gap:var(--row-gap);
     }
+
     .gif{
       width:100%;
       overflow:hidden;
       background:#fff;
     }
+
     .gif img{
       width:100%;
       height:auto;
       display:block;
-      object-fit:contain; /* no crop */
+      object-fit:contain;
     }
 
-    /* Row 5: video + photo with 5:3 ratio */
     .pair{
       display:grid;
-      grid-template-columns: 7fr 3fr; /* ✅ 5:3 split */
+      grid-template-columns:7fr 3fr;
       gap:var(--col-gap);
       align-items:start;
     }
 
     .videoBox{
       width:100%;
-      aspect-ratio: 7 / 4; /* keeps it neat */
+      aspect-ratio:7/4;
       background:#000;
       overflow:hidden;
     }
+
     .videoBox video{
       width:100%;
       height:100%;
@@ -187,10 +188,11 @@
 
     .photoBox{
       width:100%;
-      aspect-ratio: 7/9; /* matches video height */
+      aspect-ratio:7/9;
       background:#fff;
       overflow:hidden;
     }
+
     .photoBox img{
       width:100%;
       height:100%;
@@ -198,19 +200,110 @@
       display:block;
     }
 
-    /* Responsive */
-    @media (max-width: 980px){
+    main img{
+      cursor:zoom-in;
+    }
+
+    .back-bottom{
+      display:inline-block;
+      width:fit-content;
+      margin-top:60px;
+      color:#111;
+      text-decoration:none;
+      font-size:.85rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      transition:opacity 150ms ease;
+    }
+
+    .back-bottom:hover{
+      opacity:.45;
+    }
+
+    .project-lightbox{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:rgba(0,0,0,.88);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity 220ms ease;
+      z-index:9999;
+    }
+
+    .project-lightbox.open{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .project-lightbox img{
+      max-width:92vw;
+      max-height:92vh;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      opacity:0;
+      transform:scale(.955);
+      transition:
+        opacity 240ms ease,
+        transform 240ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .project-lightbox.open img{
+      opacity:1;
+      transform:scale(1);
+    }
+
+    .project-lightbox-close{
+      position:absolute;
+      top:20px;
+      right:26px;
+      border:0;
+      background:transparent;
+      color:#fff;
+      font-family:"Courier New",Courier,monospace;
+      font-size:32px;
+      cursor:pointer;
+      opacity:.7;
+      transition:opacity 140ms ease,transform 140ms ease;
+    }
+
+    .project-lightbox-close:hover{
+      opacity:1;
+      transform:scale(1.08);
+    }
+
+    @media (max-width:980px){
       .pair{
-        grid-template-columns: 1fr;
+        grid-template-columns:1fr;
       }
+
       .photoBox{
-        aspect-ratio: 16 / 10;
+        aspect-ratio:16/10;
       }
     }
   </style>
 </head>
 
 <body>
+
+  <div class="project-lightbox" id="projectLightbox">
+    <button
+      class="project-lightbox-close"
+      id="projectLightboxClose"
+      type="button"
+      aria-label="Close image"
+    >
+      ×
+    </button>
+
+    <img id="projectLightboxImg" src="" alt="">
+  </div>
+
   <nav>
     <a href="index.html" data-nav>Home</a>
     <a href="portfolio.html" data-nav>Portfolio</a>
@@ -220,37 +313,37 @@
   <main>
     <div class="wrap">
 
-      <!-- ROW 1: Title + Back -->
       <div class="top">
         <h1>Changing</h1>
         <a class="back" href="projects.html" data-nav>Back</a>
       </div>
 
-      <!-- ROW 2: GIF -->
       <section class="hero-gif">
         <img src="images/changing/hero.gif" alt="Changing — hero gif" loading="lazy">
       </section>
 
-      <!-- ROW 3: Paragraph -->
       <p class="para">
         This animation explores the tension between ambition and avoidance through a self-directed monologue about wasted potential. As the girl speaks, the visuals transform into a rabbit fleeing from a dog, embodying the chase between who she is and who she feels she should be. The boundaries collapse as the dog becomes the girl and the girl becomes the rabbit.
       </p>
 
-      <!-- ROW 4: 3 stacked GIFs -->
       <section class="gif-stack">
+
         <div class="gif">
           <img src="images/changing/gif1.gif" alt="Changing gif 1" loading="lazy">
         </div>
+
         <div class="gif">
           <img src="images/changing/gif2.gif" alt="Changing gif 2" loading="lazy">
         </div>
+
         <div class="gif">
           <img src="images/changing/gif3.gif" alt="Changing gif 3" loading="lazy">
         </div>
+
       </section>
 
-      <!-- ROW 5: Video + Photo (5:3 ratio) -->
       <section class="pair">
+
         <div class="videoBox">
           <video controls playsinline preload="metadata">
             <source src="images/changing/video.mp4" type="video/mp4">
@@ -261,13 +354,20 @@
         <div class="photoBox">
           <img src="images/changing/photo.jpg" alt="Changing photo" loading="lazy">
         </div>
+
       </section>
+
+      <a class="back-bottom" href="projects.html" data-nav>
+        ← Back to Projects
+      </a>
 
     </div>
   </main>
 
   <script>
-    window.addEventListener("load",()=>document.body.classList.add("page-loaded"));
+    window.addEventListener("load",()=>{
+      document.body.classList.add("page-loaded");
+    });
 
     document.querySelectorAll("a[data-nav]").forEach(link=>{
       link.addEventListener("click",e=>{
@@ -277,10 +377,57 @@
       });
     });
 
-    // debug missing media
+    const lightbox = document.getElementById("projectLightbox");
+    const lightboxImg = document.getElementById("projectLightboxImg");
+    const closeBtn = document.getElementById("projectLightboxClose");
+
+    function openLightbox(img){
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || "";
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+
+      setTimeout(()=>{
+        if(!lightbox.classList.contains("open")){
+          lightboxImg.src = "";
+        }
+      },240);
+    }
+
+    document.querySelectorAll("main img").forEach(img=>{
+      img.addEventListener("click",()=>{
+        openLightbox(img);
+      });
+    });
+
+    closeBtn.addEventListener("click",e=>{
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    lightbox.addEventListener("click",e=>{
+      if(e.target === lightbox){
+        closeLightbox();
+      }
+    });
+
+    window.addEventListener("keydown",e=>{
+      if(e.key === "Escape" && lightbox.classList.contains("open")){
+        closeLightbox();
+      }
+    });
+
     document.querySelectorAll("img").forEach(img=>{
-      img.addEventListener("error",()=>console.error("Missing image:", img.src));
+      img.addEventListener("error",()=>{
+        console.error("Missing image:",img.src);
+      });
     });
   </script>
+
 </body>
 </html>
